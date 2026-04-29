@@ -1,5 +1,5 @@
 # Backend Dockerfile
-FROM oven/bun:1-alpine
+FROM oven/bun:1.2-debian
 
 WORKDIR /app
 

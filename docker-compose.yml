@@ -36,26 +36,26 @@ services:
       timeout: 5s
       retries: 3
 
-   # Elysia.js 后端
+  # Elysia.js 后端
   backend:
-     build:
-       context: ./backend
-       dockerfile: Dockerfile
-     container_name: teaching-plan-backend
-     ports:
-       - "3000:3000"
-     env_file:
-       - .env.docker
-     environment:
-       - NODE_ENV=production
-     depends_on:
-       postgres:
-         condition: service_healthy
-       export-service:
-         condition: service_healthy
-     volumes:
-       - ./backend:/app
-       - /app/node_modules
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: teaching-plan-backend
+    ports:
+      - "3000:3000"
+    env_file:
+      - .env.docker
+    environment:
+      - NODE_ENV=production
+    depends_on:
+      postgres:
+        condition: service_healthy
+      export-service:
+        condition: service_healthy
+    volumes:
+      - ./backend:/app
+      - /app/node_modules
 
   # Vue 3 前端
   frontend:
@@ -67,6 +67,7 @@ services:
       - "5173:5173"
     environment:
       - VITE_API_BASE=/api
+      - VITE_API_TARGET=http://backend:3000
     volumes:
       - ./frontend:/app
       - /app/node_modules
