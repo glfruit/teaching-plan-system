@@ -3,9 +3,9 @@
 ## 里程碑总览
 
 ```
-Phase 1: v1.0-rc1 安全加固       [CRITICAL] 
-Phase 2: v1.0-rc2 编辑器性能优化   [HIGH]
-Phase 3: v1.0-internal 发布打磨    [MEDIUM]
+Phase 1: v1.0-rc1 安全加固       [COMPLETE] 
+Phase 2: v1.0-rc2 编辑器性能优化   [COMPLETE]
+Phase 3: v1.0-internal 发布打磨    [IN PROGRESS]
 ```
 
 ---

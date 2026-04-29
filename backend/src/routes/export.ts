@@ -4,7 +4,7 @@ import PDFDocument from 'pdfkit';
 import { prisma } from '../lib/prisma';
 import { authMiddleware, requireAuth } from '../middleware/auth';
 
-const EXPORT_SERVICE_URL = process.env.EXPORT_SERVICE_URL || 'http://localhost:8000';
+const EXPORT_SERVICE_URL = process.env.EXPORT_SERVICE_URL || 'http://localhost:8001';
 const DOCX_CONTENT_TYPE = 'application/vnd.openxmlformats-officedocument.wordprocessingml.document';
 const XLSX_CONTENT_TYPE = 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet';
 type ExportSourceType = 'teaching-plan' | 'teaching-plan-lesson' | 'teaching-plan-book';

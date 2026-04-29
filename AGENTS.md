@@ -27,7 +27,7 @@
 │                     │ Export      │                            │
 │                     │ Service     │                            │
 │                     │ (Python)    │                            │
-│                     │   :8000     │                            │
+│                     │   :8001     │                            │
 │                     └─────────────┘                            │
 └─────────────────────────────────────────────────────────────────┘
 ```
@@ -446,7 +446,7 @@ GET    /analytics/trends     # 趋势分析
 DATABASE_URL=postgresql://postgres:postgres@postgres:5432/teaching_plan_system
 JWT_SECRET=your-secret-key-change-in-production
 PORT=3000
-EXPORT_SERVICE_URL=http://export-service:8000
+EXPORT_SERVICE_URL=http://export-service:8001
 
 # 前端 (.env)
 VITE_API_BASE=/api
