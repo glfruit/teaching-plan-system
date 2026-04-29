@@ -83,7 +83,22 @@
               <BaseInput
                 v-model="searchQuery"
                 placeholder="搜索教案..."
-                class="w-full sm:w-64"
+                class="w-full sm:w-48"
+                @keyup.enter="handleSearch"
+              />
+              <select
+                v-model="filterStatus"
+                class="min-h-[44px] px-3 rounded border border-slate-200 bg-white text-sm text-slate-600 focus:outline-none focus:ring-2 focus:ring-[#647269]/20"
+              >
+                <option value="">全部状态</option>
+                <option value="DRAFT">草稿</option>
+                <option value="PUBLISHED">已发布</option>
+                <option value="ARCHIVED">已归档</option>
+              </select>
+              <BaseInput
+                v-model="filterCourseName"
+                placeholder="课程名称"
+                class="w-full sm:w-40"
                 @keyup.enter="handleSearch"
               />
               <BaseButton
@@ -389,7 +404,7 @@
 </template>
 
 <script setup lang="ts">
-import { ref, computed, onMounted } from 'vue'
+import { ref, computed, onMounted, watch } from 'vue'
 import { useRouter } from 'vue-router'
 import { useAuthStore } from '../stores/auth'
 import { usePlanStore } from '../stores/plan'
@@ -406,6 +421,8 @@ const authStore = useAuthStore()
 const planStore = usePlanStore()
 
 const searchQuery = ref('')
+const filterStatus = ref('')
+const filterCourseName = ref('')
 const exportFormat = ref<ExportFormat>('word')
 const selectedPlanIds = ref<string[]>([])
 const exportServiceStatus = ref<'checking' | 'connected' | 'unavailable'>('checking')
@@ -550,12 +567,27 @@ const loadPlans = async (page = 1) => {
       page,
       limit: 10,
       search: searchQuery.value || undefined,
+      status: filterStatus.value || undefined,
+      courseName: filterCourseName.value || undefined,
     })
     selectedPlanIds.value = []
   } catch (error) {
     console.error('加载教案失败:', error)
   }
 }
+
+let courseNameDebounceTimer: ReturnType<typeof setTimeout> | null = null
+
+watch(filterStatus, () => {
+  loadPlans(1)
+})
+
+watch(filterCourseName, () => {
+  if (courseNameDebounceTimer) clearTimeout(courseNameDebounceTimer)
+  courseNameDebounceTimer = setTimeout(() => {
+    loadPlans(1)
+  }, 300)
+})
 
 const handleSearch = () => {
   loadPlans(1)
