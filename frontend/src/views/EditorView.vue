@@ -917,54 +917,60 @@
             </div>
           </div>
 
-          <div v-show="templateEditActiveTab === 'design'" class="space-y-4">
-            <div>
-              <label class="block text-sm font-medium text-slate-700 mb-2">教学目标</label>
-              <TipTapEditor
-                v-model="templateEditForm.objectives"
-                v-model:modelJson="templateEditForm.contentJson.objectives"
-                :shortcut-config="tiptapShortcutConfig"
-              />
+          <keep-alive>
+            <div v-if="templateEditActiveTab === 'design'" class="space-y-4" key="design">
+              <div>
+                <label class="block text-sm font-medium text-slate-700 mb-2">教学目标</label>
+                <TipTapEditor
+                  v-model="templateEditForm.objectives"
+                  v-model:modelJson="templateEditForm.contentJson.objectives"
+                  :shortcut-config="tiptapShortcutConfig"
+                />
+              </div>
+              <div>
+                <label class="block text-sm font-medium text-slate-700 mb-2">重点难点</label>
+                <TipTapEditor
+                  v-model="templateEditForm.keyPoints"
+                  v-model:modelJson="templateEditForm.contentJson.keyPoints"
+                  :shortcut-config="tiptapShortcutConfig"
+                />
+              </div>
             </div>
-            <div>
-              <label class="block text-sm font-medium text-slate-700 mb-2">重点难点</label>
-              <TipTapEditor
-                v-model="templateEditForm.keyPoints"
-                v-model:modelJson="templateEditForm.contentJson.keyPoints"
-                :shortcut-config="tiptapShortcutConfig"
-              />
-            </div>
-          </div>
+          </keep-alive>
 
-          <div v-show="templateEditActiveTab === 'process'" class="space-y-4">
-            <div>
-              <label class="block text-sm font-medium text-slate-700 mb-2">教学过程</label>
-              <TipTapEditor
-                v-model="templateEditForm.process"
-                v-model:modelJson="templateEditForm.contentJson.process"
-                :shortcut-config="tiptapShortcutConfig"
-              />
+          <keep-alive>
+            <div v-else-if="templateEditActiveTab === 'process'" class="space-y-4" key="process">
+              <div>
+                <label class="block text-sm font-medium text-slate-700 mb-2">教学过程</label>
+                <TipTapEditor
+                  v-model="templateEditForm.process"
+                  v-model:modelJson="templateEditForm.contentJson.process"
+                  :shortcut-config="tiptapShortcutConfig"
+                />
+              </div>
             </div>
-          </div>
+          </keep-alive>
 
-          <div v-show="templateEditActiveTab === 'review'" class="space-y-4">
-            <div>
-              <label class="block text-sm font-medium text-slate-700 mb-2">板书设计</label>
-              <TipTapEditor
-                v-model="templateEditForm.blackboard"
-                v-model:modelJson="templateEditForm.contentJson.blackboard"
-                :shortcut-config="tiptapShortcutConfig"
-              />
+          <keep-alive>
+            <div v-else-if="templateEditActiveTab === 'review'" class="space-y-4" key="review">
+              <div>
+                <label class="block text-sm font-medium text-slate-700 mb-2">板书设计</label>
+                <TipTapEditor
+                  v-model="templateEditForm.blackboard"
+                  v-model:modelJson="templateEditForm.contentJson.blackboard"
+                  :shortcut-config="tiptapShortcutConfig"
+                />
+              </div>
+              <div>
+                <label class="block text-sm font-medium text-slate-700 mb-2">教学反思</label>
+                <TipTapEditor
+                  v-model="templateEditForm.reflection"
+                  v-model:modelJson="templateEditForm.contentJson.reflection"
+                  :shortcut-config="tiptapShortcutConfig"
+                />
+              </div>
             </div>
-            <div>
-              <label class="block text-sm font-medium text-slate-700 mb-2">教学反思</label>
-              <TipTapEditor
-                v-model="templateEditForm.reflection"
-                v-model:modelJson="templateEditForm.contentJson.reflection"
-                :shortcut-config="tiptapShortcutConfig"
-              />
-            </div>
-          </div>
+          </keep-alive>
 
           <div class="mt-4 flex items-center justify-end gap-2">
             <button
@@ -1690,7 +1696,7 @@
           <button
             @click="handleToggleEditorSectionCollapsed('objectives')"
             class="inline-flex h-8 items-center gap-1 rounded border border-slate-300 bg-white px-2.5 text-xs font-medium text-slate-600 hover:bg-slate-50"
-            :aria-expanded="(!isEditorSectionCollapsedForView('objectives')).toString()"
+             :aria-expanded="!isEditorSectionCollapsedForView('objectives')"
             aria-controls="editor-section-content-objectives"
           >
             {{ isEditorSectionCollapsedForView('objectives') ? '展开' : '收起' }}
@@ -1728,7 +1734,7 @@
           <button
             @click="handleToggleEditorSectionCollapsed('keyPoints')"
             class="inline-flex h-8 items-center gap-1 rounded border border-slate-300 bg-white px-2.5 text-xs font-medium text-slate-600 hover:bg-slate-50"
-            :aria-expanded="(!isEditorSectionCollapsedForView('keyPoints')).toString()"
+             :aria-expanded="!isEditorSectionCollapsedForView('keyPoints')"
             aria-controls="editor-section-content-keypoints"
           >
             {{ isEditorSectionCollapsedForView('keyPoints') ? '展开' : '收起' }}
@@ -1781,7 +1787,7 @@
             <button
               @click="handleToggleEditorSectionCollapsed('process')"
               class="inline-flex h-8 items-center gap-1 rounded border border-slate-300 bg-white px-2.5 text-xs font-medium text-slate-600 hover:bg-slate-50"
-              :aria-expanded="(!isEditorSectionCollapsedForView('process')).toString()"
+              :aria-expanded="!isEditorSectionCollapsedForView('process')"
               aria-controls="editor-section-content-process"
             >
               {{ isEditorSectionCollapsedForView('process') ? '展开' : '收起' }}
@@ -2061,7 +2067,7 @@
           <button
             @click="handleToggleEditorSectionCollapsed('blackboard')"
             class="inline-flex h-8 items-center gap-1 rounded border border-slate-300 bg-white px-2.5 text-xs font-medium text-slate-600 hover:bg-slate-50"
-            :aria-expanded="(!isEditorSectionCollapsedForView('blackboard')).toString()"
+            :aria-expanded="!isEditorSectionCollapsedForView('blackboard')"
             aria-controls="editor-section-content-blackboard"
           >
             {{ isEditorSectionCollapsedForView('blackboard') ? '展开' : '收起' }}
@@ -2099,7 +2105,7 @@
           <button
             @click="handleToggleEditorSectionCollapsed('reflection')"
             class="inline-flex h-8 items-center gap-1 rounded border border-slate-300 bg-white px-2.5 text-xs font-medium text-slate-600 hover:bg-slate-50"
-            :aria-expanded="(!isEditorSectionCollapsedForView('reflection')).toString()"
+            :aria-expanded="!isEditorSectionCollapsedForView('reflection')"
             aria-controls="editor-section-content-reflection"
           >
             {{ isEditorSectionCollapsedForView('reflection') ? '展开' : '收起' }}
@@ -3358,9 +3364,6 @@ export const mergeEditorDraftFormBySelectedFields = (
 
   const uniqueFields = [...new Set(selectedFields)]
   for (const field of uniqueFields) {
-    if (field === 'contentJson') {
-      continue
-    }
     ;(merged as Record<string, unknown>)[field] = importedForm[field] as unknown
   }
 
@@ -5421,7 +5424,7 @@ const route = useRoute()
 const router = useRouter()
 const planStore = usePlanStore()
 const templateStore = usePlanTemplateStore()
-let localDraftPersistTimer: ReturnType<typeof setTimeout> | null = null
+let localDraftPersistTimer: ReturnType<typeof setTimeout> | number | undefined = undefined
 
 const resolveSingleQueryValue = (value: unknown): string => {
   if (typeof value === 'string') {
@@ -5722,7 +5725,13 @@ const form = reactive({
   process: '<p></p>',
   blackboard: '<p></p>',
   reflection: '<p></p>',
-  contentJson: {},
+  contentJson: {
+    objectives: undefined,
+    keyPoints: undefined,
+    process: undefined,
+    blackboard: undefined,
+    reflection: undefined,
+  },
 })
 
 const durationText = computed({
@@ -5745,7 +5754,13 @@ const createDefaultEditorForm = (): EditorPlanForm => ({
   process: '<p></p>',
   blackboard: '<p></p>',
   reflection: '<p></p>',
-  contentJson: {},
+  contentJson: {
+    objectives: undefined,
+    keyPoints: undefined,
+    process: undefined,
+    blackboard: undefined,
+    reflection: undefined,
+  },
 })
 
 const templateEditForm = reactive<EditorPlanForm>(createDefaultEditorForm())
@@ -6784,12 +6799,22 @@ const schedulePersistLocalDraft = () => {
   }
 
   if (localDraftPersistTimer) {
-    clearTimeout(localDraftPersistTimer)
+    if (typeof requestIdleCallback !== 'undefined') {
+      cancelIdleCallback(localDraftPersistTimer)
+    } else {
+      clearTimeout(localDraftPersistTimer)
+    }
   }
 
-  localDraftPersistTimer = setTimeout(() => {
-    persistLocalDraft()
-  }, 600)
+  if (typeof requestIdleCallback !== 'undefined') {
+    localDraftPersistTimer = requestIdleCallback(() => {
+      persistLocalDraft()
+    }, { timeout: 1000 })
+  } else {
+    localDraftPersistTimer = setTimeout(() => {
+      persistLocalDraft()
+    }, 1000)
+  }
 }
 
 const restoreLocalDraftIfNeeded = (): boolean => {
@@ -7201,7 +7226,7 @@ onBeforeUnmount(() => {
   }
   if (localDraftPersistTimer) {
     clearTimeout(localDraftPersistTimer)
-    localDraftPersistTimer = null
+     localDraftPersistTimer = undefined
   }
 })
 

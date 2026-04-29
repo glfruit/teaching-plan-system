@@ -782,9 +782,11 @@ const editor = useEditor({
   },
   onUpdate: ({ editor }) => {
     emit('update:modelJson', editor.getJSON())
-    emit('update:modelValue', editor.getHTML())
   },
 })
+
+// Track last JSON value to avoid unnecessary setContent calls
+const lastJson = ref(props.modelJson)
 
 // Watch for external JSON changes (source of truth)
 watch(() => props.modelJson, (newValue) => {
@@ -792,8 +794,10 @@ watch(() => props.modelJson, (newValue) => {
     return
   }
 
-  if (JSON.stringify(editor.value.getJSON()) !== JSON.stringify(newValue)) {
-    editor.value.commands.setContent(newValue, false)
+  // Use reference check instead of JSON.stringify to avoid serialization overhead
+  if (newValue !== lastJson.value) {
+    editor.value.commands.setContent(newValue, { emitUpdate: false })
+    lastJson.value = newValue
   }
 })
 
@@ -803,7 +807,7 @@ watch(() => props.modelValue, (newValue) => {
     return
   }
   if (editor.value && editor.value.getHTML() !== newValue) {
-    editor.value.commands.setContent(newValue, false)
+    editor.value.commands.setContent(newValue, { emitUpdate: false })
   }
 })
 
