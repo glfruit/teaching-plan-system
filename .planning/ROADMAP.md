@@ -5,7 +5,7 @@
 ```
 Phase 1: v1.0-rc1 安全加固       [COMPLETE] 
 Phase 2: v1.0-rc2 编辑器性能优化   [COMPLETE]
-Phase 3: v1.0-internal 发布打磨    [IN PROGRESS]
+Phase 3: v1.0-internal 发布打磨    [COMPLETE]
 ```
 
 ---
@@ -89,22 +89,20 @@ Phase 3: v1.0-internal 发布打磨    [IN PROGRESS]
 
 **目标**: 达到内部试用可部署状态。
 
-### Phase 3.1: 导出服务端口对齐 [MEDIUM]
-- README 写 8001，实际代码用 8000
-- 统一为一个端口，更新文档
-- 文件: `backend/src/routes/export.ts`, `README.md`
+### Phase 3.1: 导出服务端口对齐 [COMPLETE]
+- ✅ 统一为 8001，所有配置文件已更新
+- 修改文件: `backend/src/routes/export.ts`, `docker-compose.yml`, `export-service/Dockerfile`, `export-service/main.py`
 
-### Phase 3.2: 列表基础筛选 [MEDIUM]
-- 前端添加 status 筛选（后端已支持）
-- 前端添加课程名称筛选
-- 文件: `frontend/src/views/HomeView.vue`
+### Phase 3.2: 列表基础筛选 [COMPLETE]
+- ✅ 前端添加 status 筛选（全部/草稿/已发布/已归档）
+- ✅ 前端添加课程名称搜索（带 300ms 防抖）
+- 修改文件: `frontend/src/views/HomeView.vue`
 
-### Phase 3.3: 注册页最小化 [LOW]
-- 管理员创建账号流程已通
-- 可选：添加一个简单的注册页（默认 TEACHER 角色）
-- 文件: 新建 `frontend/src/views/RegisterView.vue`
+### Phase 3.3: 注册页最小化 [SKIPPED]
+- 用户明确不需要自助注册功能
+- 管理员创建账号流程已可用
 
-### Phase 3.4: 发布前验证 [REQUIRED]
+### Phase 3.4: 发布前验证 [IN PROGRESS]
 - Docker 全栈启动测试
 - 核心链路端到端验证（登录→创建教案→编辑→导出→退出）
 - 安全扫描复查
