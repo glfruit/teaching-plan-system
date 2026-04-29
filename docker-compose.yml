@@ -2,23 +2,23 @@ version: '3.8'
 
 services:
   # PostgreSQL 数据库
-   postgres:
-     image: postgres:16-alpine
-     container_name: teaching-plan-postgres
-     env_file:
-       - .env.docker
-     environment:
-       POSTGRES_USER: ${POSTGRES_USER}
-       POSTGRES_DB: ${POSTGRES_DB}
-     ports:
-       - "5433:5432"
-     volumes:
-       - postgres_data:/var/lib/postgresql/data
-     healthcheck:
-       test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER}"]
-       interval: 5s
-       timeout: 5s
-       retries: 5
+  postgres:
+    image: postgres:16-alpine
+    container_name: teaching-plan-postgres
+    env_file:
+      - .env.docker
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_DB: ${POSTGRES_DB}
+    ports:
+      - "5433:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER}"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
 
   # Python 导出服务
   export-service:
@@ -36,8 +36,8 @@ services:
       timeout: 5s
       retries: 3
 
-  # Elysia.js 后端
-   backend:
+   # Elysia.js 后端
+  backend:
      build:
        context: ./backend
        dockerfile: Dockerfile
