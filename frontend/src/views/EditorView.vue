@@ -7187,6 +7187,7 @@ onBeforeRouteLeave((_to, _from, next) => {
 })
 
 onMounted(async () => {
+  planStore.resetCurrentPlan()
   loadShortcutConfigFromStorage()
   loadEditorViewPreferenceFromStorage()
   contentSource.value = isEditing.value ? 'server' : 'new'
