@@ -2,18 +2,19 @@ import { Elysia, t } from 'elysia';
 import { jwt } from '@elysiajs/jwt';
 import { prisma } from '../lib/prisma';
 import { hashPassword, verifyPassword } from '../lib/auth';
+import { getJwtSecret } from '../lib/env';
 
 export const authRoutes = new Elysia({ prefix: '/auth' })
   .use(
     jwt({
       name: 'jwt',
-      secret: process.env.JWT_SECRET || 'your-secret-key-change-in-production',
+      secret: getJwtSecret(),
     })
   )
   .post(
     '/register',
     async ({ body, jwt }) => {
-      const { username, email, password, role, department } = body;
+      const { username, email, password, department } = body;
 
       // Check if user already exists
       const existingUser = await prisma.user.findFirst({
@@ -40,7 +41,7 @@ export const authRoutes = new Elysia({ prefix: '/auth' })
           username,
           email,
           password: hashedPassword,
-          role: role || 'TEACHER',
+          role: 'TEACHER',
           department,
         },
         select: {
@@ -81,7 +82,6 @@ export const authRoutes = new Elysia({ prefix: '/auth' })
         password: t.String({
           minLength: 6,
         }),
-        role: t.Optional(t.Union([t.Literal('ADMIN'), t.Literal('TEACHER')])),
         department: t.Optional(t.String()),
       }),
     }

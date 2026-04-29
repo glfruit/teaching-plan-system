@@ -1,0 +1,52 @@
+{
+  "active_plan": "/Users/glfruit/projects/teaching-plan-system/.sisyphus/plans/v1.0-rc1-security.md",
+  "started_at": "2026-04-29T08:16:52.210Z",
+  "session_ids": [
+    "ses_22d098fb6ffeQO78QT5mIBP0Qy",
+    "ses_227465b2bffeIj9rgaV4QMAR38"
+  ],
+  "session_origins": {
+    "ses_22d098fb6ffeQO78QT5mIBP0Qy": "direct",
+    "ses_227465b2bffeIj9rgaV4QMAR38": "appended"
+  },
+  "plan_name": "v1.0-rc1-security",
+  "agent": "atlas",
+  "task_sessions": {
+    "todo:1": {
+      "task_key": "todo:1",
+      "task_label": "1",
+      "task_title": "创建环境变量校验模块",
+      "session_id": "ses_227ad0e3effejrCizkEDRHyScF",
+      "agent": "Sisyphus-Junior",
+      "category": "quick",
+      "updated_at": "2026-04-29T08:22:43.073Z"
+    },
+    "todo:2": {
+      "task_key": "todo:2",
+      "task_label": "2",
+      "task_title": "修复 ADMIN 角色自选漏洞",
+      "session_id": "ses_227a7c52cffepoyVzjxZsEbD5t",
+      "agent": "Sisyphus-Junior",
+      "category": "quick",
+      "updated_at": "2026-04-29T08:29:37.089Z"
+    },
+    "todo:5": {
+      "task_key": "todo:5",
+      "task_label": "5",
+      "task_title": "Docker Compose 环境变量迁移",
+      "session_id": "ses_227a0ed4effewFNeVIwH58yBxI",
+      "agent": "Sisyphus-Junior",
+      "category": "quick",
+      "updated_at": "2026-04-29T08:44:12.295Z"
+    },
+    "todo:6": {
+      "task_key": "todo:6",
+      "task_label": "6",
+      "task_title": "安全回归测试",
+      "session_id": "ses_2276ba10cffeq7eus1BXrEdD6g",
+      "agent": "Sisyphus-Junior",
+      "category": "quick",
+      "updated_at": "2026-04-29T09:49:23.009Z"
+    }
+  }
+}

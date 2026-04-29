@@ -1,12 +1,13 @@
 import { PrismaClient } from '@prisma/client';
 import { Pool } from 'pg';
 import { PrismaPg } from '@prisma/adapter-pg';
+import { getDatabaseUrl } from './env';
 
 const globalForPrisma = globalThis as unknown as {
   prisma: PrismaClient | undefined;
 };
 
-const connectionString = process.env.DATABASE_URL || 'postgresql://postgres:postgres@localhost:5432/teaching_plan_system';
+const connectionString = getDatabaseUrl();
 const pool = new Pool({
   connectionString,
 });

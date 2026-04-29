@@ -1,5 +1,6 @@
 import { Elysia } from 'elysia';
 import { jwt } from '@elysiajs/jwt';
+import { getJwtSecret } from '../lib/env';
 
 /**
  * JWT 认证中间件
@@ -9,7 +10,7 @@ export const authMiddleware = new Elysia()
   .use(
     jwt({
       name: 'jwt',
-      secret: process.env.JWT_SECRET || 'your-secret-key-change-in-production',
+      secret: getJwtSecret(),
     })
   )
   .derive({ as: 'scoped' }, async ({ jwt, request }) => {

@@ -7,8 +7,11 @@ import { analyticsRoutes } from './routes/analytics'
 import { planTemplateRoutes } from './routes/plan-templates'
 import { academicRoutes } from './routes/academic'
 import { resolvePort } from './lib/server-config'
+import { validateEnv } from './lib/env'
 
 const PORT = resolvePort(process.env.PORT)
+
+validateEnv()
 
 const app = new Elysia()
   .use(cors({
