@@ -936,9 +936,6 @@
                 />
               </div>
             </div>
-          </keep-alive>
-
-          <keep-alive>
             <div v-else-if="templateEditActiveTab === 'process'" class="space-y-4" key="process">
               <div>
                 <label class="block text-sm font-medium text-slate-700 mb-2">教学过程</label>
@@ -949,9 +946,6 @@
                 />
               </div>
             </div>
-          </keep-alive>
-
-          <keep-alive>
             <div v-else-if="templateEditActiveTab === 'review'" class="space-y-4" key="review">
               <div>
                 <label class="block text-sm font-medium text-slate-700 mb-2">板书设计</label>
