@@ -76,9 +76,9 @@ describe('EditorView form and editor visual system', () => {
     expect(editorViewSource).toContain('下一待完善标签')
     expect(editorViewSource).toContain('nextIncompleteTemplateEditTab')
     expect(editorViewSource).toContain('handleFocusNextIncompleteTemplateEditTab')
-    expect(editorViewSource).toContain("v-show=\"templateEditActiveTab === 'basic'\"")
-    expect(editorViewSource).toContain("v-show=\"templateEditActiveTab === 'process'\"")
-    expect(editorViewSource).toContain("v-show=\"templateEditActiveTab === 'review'\"")
+    expect(editorViewSource).toContain("v-if=\"templateEditActiveTab === 'design'\"")
+    expect(editorViewSource).toContain("v-else-if=\"templateEditActiveTab === 'process'\"")
+    expect(editorViewSource).toContain("v-else-if=\"templateEditActiveTab === 'review'\"")
   })
 
   it('shows process minute summary and quick align action', () => {
