@@ -1069,6 +1069,7 @@
               placeholder="例如：前端开发技术"
               required
               size="md"
+              :disabled="isCourseOfferingLoaded"
             />
           </div>
           
@@ -1079,6 +1080,7 @@
               placeholder="例如：计算机2301班"
               required
               size="md"
+              :disabled="isCourseOfferingLoaded"
             />
           </div>
           
@@ -2649,6 +2651,7 @@ export type EditorPlanForm = {
   blackboard: string
   reflection: string
   contentJson: EditorContentJson
+  courseOfferingId?: string | null
 }
 
 const fallbackRichText = (value?: string) => value || '<p></p>'
@@ -2806,6 +2809,7 @@ export const mapFetchedPlanToForm = (plan: Partial<TeachingPlan>): EditorPlanFor
   blackboard: fallbackRichText(plan.blackboard),
   reflection: fallbackRichText(plan.reflection),
   contentJson: plan.contentJson || {},
+  courseOfferingId: plan.courseOfferingId || null,
 })
 
 export const applyTemplateToForm = (
@@ -5346,6 +5350,7 @@ import {
   getDeliveryPlan,
   getTeachingPlanLesson,
   listCoursewareAssets,
+  listCourseOfferings,
   updateCoursewareAsset,
   updateTeachingPlanLesson,
   publishTeachingPlanLesson,
@@ -5707,7 +5712,7 @@ const isFormValid = computed(() => {
          form.duration > 0
 })
 
-const form = reactive({
+const form = reactive<EditorPlanForm>({
   title: '',
   courseName: '',
   className: '',
@@ -5726,6 +5731,7 @@ const form = reactive({
     blackboard: undefined,
     reflection: undefined,
   },
+  courseOfferingId: null,
 })
 
 const durationText = computed({
@@ -5755,9 +5761,11 @@ const createDefaultEditorForm = (): EditorPlanForm => ({
     blackboard: undefined,
     reflection: undefined,
   },
+  courseOfferingId: null,
 })
 
 const templateEditForm = reactive<EditorPlanForm>(createDefaultEditorForm())
+const isCourseOfferingLoaded = ref(false)
 
 const updateSavedDraftSignature = () => {
   savedDraftSignature.value = buildEditorDraftSignature(form as EditorPlanForm)
@@ -7186,6 +7194,22 @@ onBeforeRouteLeave((_to, _from, next) => {
   next(false)
 })
 
+const loadCourseOfferingData = async (courseOfferingId: string) => {
+  try {
+    const response = await listCourseOfferings({ page: 1, limit: 1, id: courseOfferingId })
+    const offering = response.items[0]
+    if (offering) {
+      form.courseName = offering.course?.name || ''
+      form.className = offering.className || ''
+      form.courseOfferingId = offering.id
+      isCourseOfferingLoaded.value = true
+      updateSavedDraftSignature()
+    }
+  } catch (error) {
+    console.error('加载课程信息失败:', error)
+  }
+}
+
 onMounted(async () => {
   planStore.resetCurrentPlan()
   loadShortcutConfigFromStorage()
@@ -7194,6 +7218,10 @@ onMounted(async () => {
   if (isEditing.value) {
     await loadPlan()
   } else {
+    const courseOfferingId = route.query.courseOfferingId as string | undefined
+    if (courseOfferingId) {
+      await loadCourseOfferingData(courseOfferingId)
+    }
     updateSavedDraftSignature()
   }
   restoreLocalDraftIfNeeded()
@@ -7842,6 +7870,9 @@ const loadPlan = async () => {
       lessonContext.teachingAids = lesson.teachingAids || ''
       lessonCourseOfferingId.value = lesson.book?.courseOfferingId || null
       Object.assign(form, mapped)
+      if (lesson.book?.courseOfferingId) {
+        isCourseOfferingLoaded.value = true
+      }
       contentSource.value = 'server'
       updateSavedDraftSignature()
       if (lesson.updatedAt) {
@@ -7858,6 +7889,9 @@ const loadPlan = async () => {
     const plan = await planStore.fetchPlan(planId.value)
     const mapped = mapFetchedPlanToForm(plan)
     Object.assign(form, mapped)
+    if (plan.courseOfferingId) {
+      isCourseOfferingLoaded.value = true
+    }
     contentSource.value = 'server'
     updateSavedDraftSignature()
     

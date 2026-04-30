@@ -69,6 +69,8 @@ export interface CourseOffering {
   status: 'PLANNING' | 'ACTIVE' | 'CLOSED'
   createdAt: string
   updatedAt: string
+  course?: Course
+  semester?: Semester
 }
 
 export interface ManagedUser {

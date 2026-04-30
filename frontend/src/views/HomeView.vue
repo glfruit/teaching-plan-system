@@ -3,7 +3,7 @@
     <NavBar
       :username="authStore.user?.username || ''"
       :is-admin="authStore.isAdmin"
-      @new="router.push('/editor')"
+      @new="showCourseSelectDialog = true"
       @logout="handleLogout"
     />
 
@@ -26,7 +26,7 @@
         />
 
         <section class="md:hidden mobile-quick-actions grid grid-cols-1 gap-2 mb-8">
-          <BaseButton full-width @click="router.push('/editor')" class="min-h-[44px]">新建教案</BaseButton>
+          <BaseButton full-width @click="showCourseSelectDialog = true" class="min-h-[44px]">新建教案</BaseButton>
           <BaseButton full-width variant="secondary" @click="router.push('/workbench')" class="min-h-[44px]">教学链路</BaseButton>
           <BaseButton full-width variant="secondary" @click="router.push('/analytics')" class="min-h-[44px]">分析看板</BaseButton>
           <BaseButton
@@ -164,7 +164,7 @@
             </div>
             <h3 class="text-xl font-semibold text-slate-900 font-serif">暂无教案</h3>
             <p class="text-sm text-slate-500 mt-2 mb-6">开始创建您的第一个教案吧</p>
-            <BaseButton @click="router.push('/editor')">创建教案</BaseButton>
+            <BaseButton @click="showCourseSelectDialog = true">创建教案</BaseButton>
           </div>
 
           <TransitionGroup
@@ -400,6 +400,12 @@
         </div>
       </div>
     </Teleport>
+
+    <CourseOfferingSelectDialog
+      v-model:visible="showCourseSelectDialog"
+      @confirm="handleCourseSelected"
+      @cancel="showCourseSelectDialog = false"
+    />
   </div>
 </template>
 
@@ -415,6 +421,7 @@ import BaseButton from '../components/ui/BaseButton.vue'
 import BaseCard from '../components/ui/BaseCard.vue'
 import BaseInput from '../components/ui/BaseInput.vue'
 import StatCard from '../components/ui/StatCard.vue'
+import CourseOfferingSelectDialog from '../components/CourseOfferingSelectDialog.vue'
 
 const router = useRouter()
 const authStore = useAuthStore()
@@ -426,6 +433,7 @@ const filterCourseName = ref('')
 const exportFormat = ref<ExportFormat>('word')
 const selectedPlanIds = ref<string[]>([])
 const exportServiceStatus = ref<'checking' | 'connected' | 'unavailable'>('checking')
+const showCourseSelectDialog = ref(false)
 
 type ExportFormat = 'word' | 'excel' | 'pdf'
 const EXPORT_FORMAT_CONFIG: Record<ExportFormat, { extension: 'docx' | 'xlsx' | 'pdf' }> = {
@@ -875,6 +883,11 @@ const confirmExport = async () => {
   if (success) {
     closeExportPreview()
   }
+}
+
+const handleCourseSelected = (courseOfferingId: string) => {
+  showCourseSelectDialog.value = false
+  router.push(`/editor?courseOfferingId=${courseOfferingId}`)
 }
 
 const handleLogout = () => {
