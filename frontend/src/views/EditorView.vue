@@ -581,28 +581,40 @@
               <div class="rounded border border-slate-200 bg-white p-2">
                 <p class="text-[11px] font-medium text-slate-500">替换前</p>
                 <div class="mt-1 max-h-40 overflow-auto space-y-1">
-                  <p
-                    v-for="item in timelineApplyPreviewDiff.before"
-                    :key="item.key"
-                    class="rounded px-1.5 py-1 text-xs break-words"
-                    :class="item.changed ? 'bg-rose-50 text-rose-700' : 'bg-slate-50 text-slate-600'"
-                  >
-                    {{ item.text }}
-                  </p>
+                  <template v-for="item in timelineApplyPreviewDiff.before" :key="item.key">
+                    <p
+                      v-if="item.changed"
+                      class="rounded px-1.5 py-1 text-xs break-words bg-rose-50 text-rose-800"
+                    >
+                      {{ item.text }}
+                    </p>
+                    <p
+                      v-else
+                      class="rounded px-1.5 py-1 text-xs break-words bg-slate-50 text-slate-600"
+                    >
+                      {{ item.text }}
+                    </p>
+                  </template>
                   <p v-if="timelineApplyPreviewDiff.before.length === 0" class="text-xs text-slate-400">无内容</p>
                 </div>
               </div>
               <div class="rounded border border-slate-200 bg-white p-2">
                 <p class="text-[11px] font-medium text-slate-500">替换后</p>
                 <div class="mt-1 max-h-40 overflow-auto space-y-1">
-                  <p
-                    v-for="item in timelineApplyPreviewDiff.after"
-                    :key="item.key"
-                    class="rounded px-1.5 py-1 text-xs break-words"
-                    :class="item.changed ? 'bg-emerald-50 text-emerald-700' : 'bg-slate-50 text-slate-600'"
-                  >
-                    {{ item.text }}
-                  </p>
+                  <template v-for="item in timelineApplyPreviewDiff.after" :key="item.key">
+                    <p
+                      v-if="item.changed"
+                      class="rounded px-1.5 py-1 text-xs break-words bg-emerald-50 text-emerald-800"
+                    >
+                      {{ item.text }}
+                    </p>
+                    <p
+                      v-else
+                      class="rounded px-1.5 py-1 text-xs break-words bg-slate-50 text-slate-600"
+                    >
+                      {{ item.text }}
+                    </p>
+                  </template>
                   <p v-if="timelineApplyPreviewDiff.after.length === 0" class="text-xs text-slate-400">无内容</p>
                 </div>
               </div>

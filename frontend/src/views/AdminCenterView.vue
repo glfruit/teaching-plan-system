@@ -136,7 +136,10 @@
                     <p class="text-xs text-slate-500 mt-1">{{ course.department || '未设置部门' }}</p>
                   </td>
                   <td class="px-4 py-3">
-                    <span class="rounded border px-2 py-0.5 text-xs" :class="course.status === 'ACTIVE' ? 'border-emerald-200 bg-emerald-50 text-emerald-700' : 'border-slate-200 bg-slate-100 text-slate-600'">
+                    <span v-if="course.status === 'ACTIVE'" class="rounded border border-emerald-200 bg-emerald-50 text-emerald-800 px-2 py-0.5 text-xs">
+                      {{ course.status }}
+                    </span>
+                    <span v-else class="rounded border border-slate-200 bg-slate-100 text-slate-600 px-2 py-0.5 text-xs">
                       {{ course.status }}
                     </span>
                   </td>

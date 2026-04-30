@@ -70,7 +70,7 @@
 
           <button
             @click="emit('logout')"
-            class="h-10 w-10 rounded border border-slate-200 bg-white text-slate-500 hover:bg-red-50 hover:text-red-600 inline-flex items-center justify-center transition-colors"
+            class="h-10 w-10 rounded border border-slate-200 bg-white text-slate-600 hover:text-red-700 inline-flex items-center justify-center transition-colors"
             title="退出登录"
           >
             <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">

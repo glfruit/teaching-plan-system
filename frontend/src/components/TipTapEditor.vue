@@ -19,7 +19,7 @@
       </button>
     </div>
     <!-- Image Dialog -->
-    <div v-if="showImageDialog" class="fixed inset-0 bg-black/50 flex items-center justify-center z-50" @click.self="closeImageDialog">
+    <div v-if="showImageDialog" class="fixed inset-0 bg-slate-950/50 flex items-center justify-center z-50" @click.self="closeImageDialog">
       <div class="bg-white rounded p-6 w-full max-w-md mx-4 shadow-lg">
         <h3 class="text-lg font-semibold text-slate-800 mb-4">插入图片</h3>
         <div class="mb-4">
