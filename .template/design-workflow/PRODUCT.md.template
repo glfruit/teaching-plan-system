@@ -1,0 +1,161 @@
+# PRODUCT.md - {{PROJECT_NAME}} Design Context
+
+## Product Overview
+
+- **Product Name**: {{PROJECT_NAME}}
+- **Target Users**: {{TARGET_USERS}}
+- **Core Value**: {{CORE_VALUE}}
+- **Product Form**: {{PRODUCT_FORM}}
+- **Development Team**: {{TEAM_NAME}}
+
+---
+
+## User Personas
+
+### Primary User: {{PRIMARY_USER_ROLE}}
+
+- **Age**: {{USER_AGE_RANGE}}
+- **Technical Skill**: {{USER_TECH_SKILL}}
+- **Usage Scenarios**:
+  - {{SCENARIO_1}}
+  - {{SCENARIO_2}}
+  - {{SCENARIO_3}}
+- **Pain Points**:
+  - {{PAIN_POINT_1}}
+  - {{PAIN_POINT_2}}
+  - {{PAIN_POINT_3}}
+- **Expectations**:
+  - {{EXPECTATION_1}}
+  - {{EXPECTATION_2}}
+  - {{EXPECTATION_3}}
+
+### Secondary User: {{SECONDARY_USER_ROLE}}
+
+- **Role**: {{SECONDARY_ROLE_DESCRIPTION}}
+- **Needs**:
+  - {{SECONDARY_NEED_1}}
+  - {{SECONDARY_NEED_2}}
+
+---
+
+## Brand Tone
+
+### Brand Keywords
+
+- **{{KEYWORD_1}}** ({{KEYWORD_1_EN}}): {{KEYWORD_1_DESC}}
+- **{{KEYWORD_2}}** ({{KEYWORD_2_EN}}): {{KEYWORD_2_DESC}}
+- **{{KEYWORD_3}}** ({{KEYWORD_3_EN}}): {{KEYWORD_3_DESC}}
+
+### Brand Personality
+
+{{BRAND_PERSONALITY_DESCRIPTION}}
+
+### Language Style
+
+- Clear and direct, avoid jargon and bureaucratic language
+- Encouraging tone that reduces frustration
+- {{PRIMARY_LANGUAGE}} first, technical terms in English retained
+- Second person "you" for操作提示
+- Error messages give specific solutions, not just codes
+
+---
+
+## Design Principles
+
+### 1. User-Centered
+
+- Reduce操作步骤, common functions within 3 clicks
+- Smart defaults to reduce configuration burden
+- Fault-tolerant design with undo and recovery
+- Auto-save to prevent accidental loss
+
+### 2. {{DOMAIN}}-First
+
+- {{DOMAIN_PRINCIPLE_1}}
+- {{DOMAIN_PRINCIPLE_2}}
+- {{DOMAIN_PRINCIPLE_3}}
+
+### 3. Warm Professionalism
+
+- Avoid cold pure grays, use {{PRIMARY_COLOR_NAME}} for a natural feel
+- Paper-like backgrounds add warmth
+- Serif fonts for headings add cultural depth
+- Rounded corners soften the interface
+
+### 4. Clear Hierarchy
+
+- Flat information architecture
+- Clear visual hierarchy
+- Adequate whitespace
+- Consistent spacing rhythm
+
+### 5. Responsive Design
+
+- **Desktop primary**: full features, best experience
+- **Tablet adapted**: simplified interface, touch optimized
+- **Mobile minimal**: view-only for emergencies
+
+---
+
+## Design Constraints
+
+### Technical Constraints
+
+- **Frontend Framework**: {{FRONTEND_FRAMEWORK}}
+- **Styling**: {{STYLING_SOLUTION}}
+- **Build Tool**: {{BUILD_TOOL}}
+- **State Management**: {{STATE_MANAGEMENT}}
+
+### Performance Constraints
+
+- First load < {{FIRST_LOAD_TARGET}}
+- Editor response < {{EDITOR_RESPONSE_TARGET}}
+- API response < {{API_RESPONSE_TARGET}}
+
+### Accessibility Constraints
+
+- WCAG 2.1 AA standard
+- Keyboard navigation
+- Screen reader compatibility
+- High contrast mode support
+
+---
+
+## Competitive References
+
+### Direct Competitors
+
+- {{COMPETITOR_1}}: {{COMPETITOR_1_WEAKNESS}}
+- {{COMPETITOR_2}}: {{COMPETITOR_2_WEAKNESS}}
+
+### Indirect References
+
+- {{REFERENCE_1}}: {{REFERENCE_1_STRENGTH}}
+- {{REFERENCE_2}}: {{REFERENCE_2_STRENGTH}}
+
+### Differentiation
+
+- {{DIFFERENTIATOR_1}}
+- {{DIFFERENTIATOR_2}}
+
+---
+
+## Success Metrics
+
+| Metric | Target | Measurement |
+|--------|--------|-------------|
+| {{METRIC_1}} | {{TARGET_1}} | {{MEASURE_1}} |
+| {{METRIC_2}} | {{TARGET_2}} | {{MEASURE_2}} |
+| {{METRIC_3}} | {{TARGET_3}} | {{MEASURE_3}} |
+
+---
+
+## Version History
+
+| Version | Date | Changes |
+|---------|------|---------|
+| v1.0 | {{VERSION_DATE}} | Initial version |
+
+---
+
+*This document serves as design context input for the impeccable design system.*

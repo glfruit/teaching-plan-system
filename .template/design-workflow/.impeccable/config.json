@@ -1,0 +1,23 @@
+{
+  /**
+   * Impeccable Configuration for {{PROJECT_NAME}}
+   *
+   * This configuration defines design audit rules for the project.
+   * Impeccable scans source code for visual anti-patterns and
+   * ensures consistency with the DESIGN.md specification.
+   *
+   * Available rules:
+   * - pure-black-white: Ban #000000 and #ffffff, use neutral-900/warm-white
+   * - gray-on-color: Ban gray text on colored backgrounds
+   * - overused-font: Prevent abuse of special fonts
+   * - bounce-easing: Detect inappropriate bounce easing
+   * - overused-radius: Prevent excessive border radius
+   *
+   * Note: impeccable v2.x only supports global config.
+   * For per-rule customization, use rule suppression comments
+   * (e.g., <!-- impeccable-ignore:rule-id -->).
+   */
+  "lineLengthMax": {{LINE_LENGTH_MAX}},
+  "spotlightBlur": true,
+  "disabledRules": []
+}

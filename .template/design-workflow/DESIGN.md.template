@@ -1,0 +1,484 @@
+---
+# Design System Tokens for {{PROJECT_NAME}}
+# Format: design-md v1.0
+# Project: {{PROJECT_NAME}}
+
+colors:
+  # Primary - {{PRIMARY_COLOR_NAME}} scale
+  primary:
+    50:  { oklch: "97% 0.01 {{PRIMARY_HUE}}",  hex: "{{PRIMARY_50}}",  rgb: "{{PRIMARY_50_RGB}}" }
+    100: { oklch: "94% 0.015 {{PRIMARY_HUE}}", hex: "{{PRIMARY_100}}", rgb: "{{PRIMARY_100_RGB}}" }
+    200: { oklch: "88% 0.03 {{PRIMARY_HUE}}",  hex: "{{PRIMARY_200}}", rgb: "{{PRIMARY_200_RGB}}" }
+    300: { oklch: "80% 0.04 {{PRIMARY_HUE}}",  hex: "{{PRIMARY_300}}", rgb: "{{PRIMARY_300_RGB}}" }
+    400: { oklch: "65% 0.05 {{PRIMARY_HUE}}",  hex: "{{PRIMARY_400}}", rgb: "{{PRIMARY_400_RGB}}" }
+    500: { oklch: "55% 0.05 {{PRIMARY_HUE}}",  hex: "{{PRIMARY_500}}", rgb: "{{PRIMARY_500_RGB}}" }
+    600: { oklch: "45% 0.05 {{PRIMARY_HUE}}",  hex: "{{PRIMARY_600}}", rgb: "{{PRIMARY_600_RGB}}" }
+    700: { oklch: "38% 0.04 {{PRIMARY_HUE}}",  hex: "{{PRIMARY_700}}", rgb: "{{PRIMARY_700_RGB}}" }
+    800: { oklch: "33% 0.035 {{PRIMARY_HUE}}", hex: "{{PRIMARY_800}}", rgb: "{{PRIMARY_800_RGB}}" }
+    900: { oklch: "25% 0.03 {{PRIMARY_HUE}}",  hex: "{{PRIMARY_900}}", rgb: "{{PRIMARY_900_RGB}}" }
+
+  # Neutral / Slate
+  neutral:
+    50:  { oklch: "98% 0.01 250", hex: "#f8fafc", rgb: "248 250 252" }
+    100: { oklch: "96% 0.01 250", hex: "#f1f5f9", rgb: "241 245 249" }
+    200: { oklch: "92% 0.02 250", hex: "#e2e8f0", rgb: "226 232 240" }
+    300: { oklch: "86% 0.03 250", hex: "#cbd5e1", rgb: "203 213 225" }
+    400: { oklch: "78% 0.04 250", hex: "#94a3b8", rgb: "148 163 184" }
+    500: { oklch: "58% 0.04 250", hex: "#64748b", rgb: "100 116 139" }
+    600: { oklch: "45% 0.03 250", hex: "#475569", rgb: "71 85 105" }
+    700: { oklch: "37% 0.03 250", hex: "#334155", rgb: "51 65 85" }
+    800: { oklch: "28% 0.03 250", hex: "#1e293b", rgb: "30 41 59" }
+    900: { oklch: "25% 0.02 250", hex: "#0f172a", rgb: "15 23 42" }
+
+  # Semantic
+  semantic:
+    success: { oklch: "65% 0.15 145", hex: "#059669", rgb: "5 150 105", name: "Emerald" }
+    warning: { oklch: "75% 0.12 85",  hex: "#f59e0b", rgb: "245 158 11", name: "Amber" }
+    error:   { oklch: "55% 0.18 25",  hex: "#dc2626", rgb: "220 38 38",  name: "Red" }
+    info:    { oklch: "45% 0.05 {{PRIMARY_HUE}}", hex: "{{PRIMARY_600}}", rgb: "{{PRIMARY_600_RGB}}", name: "{{PRIMARY_COLOR_NAME}}" }
+
+  # Text colors
+  text:
+    primary:   { oklch: "25% 0.02 250", hex: "#0f172a", rgb: "15 23 42" }
+    secondary: { oklch: "45% 0.03 250", hex: "#334155", rgb: "51 65 85" }
+    muted:     { oklch: "58% 0.04 250", hex: "#64748b", rgb: "100 116 139" }
+    inverse:   { oklch: "100% 0 0",     hex: "#ffffff", rgb: "255 255 255" }
+
+  # Background colors
+  background:
+    cream:       { oklch: "98% 0.01 250", hex: "#f8fafc", rgb: "248 250 252" }
+    warm-white:  { oklch: "100% 0 0",     hex: "#ffffff", rgb: "255 255 255" }
+    card:        { oklch: "100% 0 0",     hex: "#ffffff", rgb: "255 255 255" }
+    hover:       { oklch: "96% 0.01 250", hex: "#f1f5f9", rgb: "241 245 249" }
+
+  # Border colors
+  border:
+    light:  { oklch: "92% 0.02 250", hex: "#e2e8f0", rgb: "226 232 240" }
+    medium: { oklch: "86% 0.03 250", hex: "#cbd5e1", rgb: "203 213 225" }
+
+  # Accent / Tertiary
+  accent:
+    amber: { oklch: "60% 0.12 85", hex: "#a16207", rgb: "161 98 7" }
+
+  # Scrollbar
+  scrollbar:
+    track:      { oklch: "96% 0.01 250", hex: "#f1f5f9" }
+    thumb:      { oklch: "58% 0.04 250", hex: "#64748b" }
+    thumb-hover:{ oklch: "45% 0.03 250", hex: "#475569" }
+
+  # Selection highlight
+  selection:
+    bg:   { oklch: "60% 0.15 250", alpha: 0.2, rgba: "rgba(59, 130, 246, 0.2)" }
+    text: { oklch: "25% 0.02 250", hex: "#0f172a" }
+
+# Typography system
+typography:
+  families:
+    display: "'{{DISPLAY_FONT}}', Georgia, serif"
+    body:    "'{{BODY_FONT}}', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif"
+    mono:    "'JetBrains Mono', 'Fira Code', 'Cascadia Code', monospace"
+
+  scale:
+    xs:  { size: "0.75rem",  lineHeight: 1.25,  usage: "Captions, timestamps, badges" }
+    sm:  { size: "0.875rem", lineHeight: 1.5,   usage: "Secondary text, labels, metadata" }
+    base:{ size: "1rem",     lineHeight: 1.6,   usage: "Body text, paragraphs, editor content" }
+    lg:  { size: "1.125rem", lineHeight: 1.6,   usage: "Lead paragraphs, emphasis" }
+    xl:  { size: "1.25rem",  lineHeight: 1.5,   usage: "Subsection titles, card headers" }
+    2xl: { size: "1.5rem",   lineHeight: 1.4,   usage: "Section headings, dialog titles" }
+    3xl: { size: "1.875rem", lineHeight: 1.3,   usage: "Page titles, major headings" }
+    4xl: { size: "2.25rem",  lineHeight: 1.2,   usage: "Hero titles, display text" }
+
+  weights:
+    normal:   400
+    medium:   500
+    semibold: 600
+    bold:     700
+
+  lineHeights:
+    tight:   1.25
+    normal:  1.5
+    relaxed: 1.625
+
+# Spacing system (8px base grid)
+spacing:
+  0:  "0"
+  1:  "0.25rem"
+  2:  "0.5rem"
+  3:  "0.75rem"
+  4:  "1rem"
+  5:  "1.25rem"
+  6:  "1.5rem"
+  8:  "2rem"
+  10: "2.5rem"
+  12: "3rem"
+  16: "4rem"
+  20: "5rem"
+  24: "6rem"
+  32: "8rem"
+  40: "10rem"
+  48: "12rem"
+  56: "14rem"
+  64: "16rem"
+
+# Border radius
+radius:
+  none: "0"
+  sm:   "0.25rem"
+  md:   "0.375rem"
+  lg:   "0.5rem"
+  xl:   "0.625rem"
+  2xl:  "0.75rem"
+  3xl:  "1rem"
+  full: "9999px"
+
+# Shadows
+shadows:
+  sm:
+    value: "0 1px 2px 0 rgb(15 23 42 / 0.05)"
+    usage: "Subtle elevation, inset controls"
+  md:
+    value: "0 4px 6px -1px rgb(15 23 42 / 0.1)"
+    usage: "Cards, dropdowns, popovers"
+  lg:
+    value: "0 10px 15px -3px rgb(15 23 42 / 0.12)"
+    usage: "Modals, dialogs, elevated cards"
+  xl:
+    value: "0 20px 25px -5px rgb(15 23 42 / 0.15)"
+    usage: "Full-screen overlays, toasts"
+  warm:
+    value: "0 4px 20px -2px rgb({{PRIMARY_RGB_SHADOW}} / 0.15)"
+    usage: "Primary cards, featured content"
+  warm-lg:
+    value: "0 10px 40px -4px rgb({{PRIMARY_RGB_SHADOW}} / 0.2)"
+    usage: "Hero cards, primary CTAs"
+  inner:
+    value: "inset 0 2px 4px 0 rgb(15 23 42 / 0.05)"
+    usage: "Pressed states, inset inputs"
+
+# Animation / Motion
+animation:
+  durations:
+    fast:    "150ms"
+    normal:  "200ms"
+    slow:    "300ms"
+    slower:  "500ms"
+    emphasis:"600ms"
+
+  easings:
+    default:     "cubic-bezier(0.4, 0, 0.2, 1)"
+    ease-in:     "cubic-bezier(0.4, 0, 1, 1)"
+    ease-out:    "cubic-bezier(0, 0, 0.2, 1)"
+    bounce:      "cubic-bezier(0.16, 1, 0.3, 1)"
+    spring:      "cubic-bezier(0.34, 1.56, 0.64, 1)"
+
+  keyframes:
+    fadeIn:
+      description: "Subtle upward fade for content reveal"
+      from: { opacity: 0, transform: "translateY(10px)" }
+      to:   { opacity: 1, transform: "translateY(0)" }
+      duration: "600ms"
+      easing: "ease-out"
+    slideInUp:
+      description: "More pronounced upward entrance"
+      from: { opacity: 0, transform: "translateY(20px)" }
+      to:   { opacity: 1, transform: "translateY(0)" }
+      duration: "700ms"
+      easing: "cubic-bezier(0.16, 1, 0.3, 1)"
+
+  stagger:
+    base: "100ms"
+    delays:
+      - { class: "stagger-1", delay: "0.1s" }
+      - { class: "stagger-2", delay: "0.2s" }
+      - { class: "stagger-3", delay: "0.3s" }
+
+# Component primitives
+components:
+  button:
+    base:
+      padding: "0.5rem 1rem"
+      borderRadius: "var(--radius-sm)"
+      fontWeight: "var(--font-medium)"
+      fontSize: "var(--text-sm)"
+      lineHeight: "1.5"
+      transition: "all 200ms cubic-bezier(0.4, 0, 0.2, 1)"
+      cursor: "pointer"
+      display: "inline-flex"
+      alignItems: "center"
+      justifyContent: "center"
+      gap: "0.5rem"
+    variants:
+      primary:
+        background: "var(--color-primary-600)"
+        color: "var(--text-inverse)"
+        hover:
+          background: "var(--color-primary-700)"
+          shadow: "var(--shadow-md)"
+        active:
+          background: "var(--color-primary-800)"
+          transform: "translateY(1px)"
+        focus:
+          ring: "2px solid var(--color-primary-300)"
+          ringOffset: "2px"
+      secondary:
+        background: "var(--color-primary-100)"
+        color: "var(--color-primary-800)"
+        hover:
+          background: "var(--color-primary-200)"
+        active:
+          background: "var(--color-primary-300)"
+      ghost:
+        background: "transparent"
+        color: "var(--text-secondary)"
+        hover:
+          background: "var(--bg-hover)"
+          color: "var(--text-primary)"
+      outline:
+        background: "transparent"
+        color: "var(--color-primary-700)"
+        border: "1px solid var(--border-medium)"
+        hover:
+          background: "var(--color-primary-50)"
+          borderColor: "var(--color-primary-400)"
+    sizes:
+      sm:  { padding: "0.375rem 0.75rem", fontSize: "var(--text-xs)" }
+      md:  { padding: "0.5rem 1rem",     fontSize: "var(--text-sm)" }
+      lg:  { padding: "0.75rem 1.5rem",  fontSize: "var(--text-base)" }
+      icon:{ padding: "0.5rem",          aspectRatio: "1/1" }
+
+  card:
+    base:
+      background: "var(--bg-card)"
+      borderRadius: "var(--radius-lg)"
+      shadow: "var(--shadow-md)"
+      padding: "var(--space-6)"
+      transition: "shadow 200ms ease, transform 200ms ease"
+    variants:
+      elevated:
+        shadow: "var(--shadow-lg)"
+        hover:
+          shadow: "var(--shadow-xl)"
+          transform: "translateY(-2px)"
+      flat:
+        shadow: "none"
+        border: "1px solid var(--border-light)"
+      warm:
+        shadow: "var(--shadow-warm)"
+        hover:
+          shadow: "var(--shadow-warm-lg)"
+          transform: "translateY(-2px)"
+      interactive:
+        cursor: "pointer"
+        hover:
+          shadow: "var(--shadow-lg)"
+          transform: "translateY(-2px)"
+        active:
+          transform: "translateY(0)"
+          shadow: "var(--shadow-md)"
+
+  input:
+    base:
+      padding: "0.5rem 0.75rem"
+      borderRadius: "var(--radius-md)"
+      border: "1px solid var(--border-medium)"
+      background: "var(--bg-card)"
+      color: "var(--text-primary)"
+      fontSize: "var(--text-sm)"
+      lineHeight: "1.5"
+      transition: "border-color 200ms ease, box-shadow 200ms ease"
+      width: "100%"
+    states:
+      placeholder:
+        color: "var(--text-muted)"
+      hover:
+        borderColor: "var(--border-light)"
+      focus:
+        borderColor: "var(--color-primary-400)"
+        ring: "2px solid var(--color-primary-100)"
+      disabled:
+        background: "var(--bg-hover)"
+        color: "var(--text-muted)"
+        cursor: "not-allowed"
+      error:
+        borderColor: "var(--color-error)"
+        ring: "2px solid rgb(220 38 38 / 0.1)"
+
+  dialog:
+    overlay:
+      background: "rgb(15 23 42 / 0.5)"
+      backdropFilter: "blur(4px)"
+    container:
+      background: "var(--bg-card)"
+      borderRadius: "var(--radius-xl)"
+      shadow: "var(--shadow-xl)"
+      maxWidth: "32rem"
+      padding: "var(--space-6)"
+      animation: "slideInUp 0.3s cubic-bezier(0.16, 1, 0.3, 1)"
+    header:
+      paddingBottom: "var(--space-4)"
+      borderBottom: "1px solid var(--border-light)"
+      marginBottom: "var(--space-4)"
+    footer:
+      paddingTop: "var(--space-4)"
+      borderTop: "1px solid var(--border-light)"
+      marginTop: "var(--space-4)"
+      display: "flex"
+      justifyContent: "flex-end"
+      gap: "var(--space-3)"
+
+  tooltip:
+    base:
+      background: "var(--color-primary-800)"
+      color: "var(--text-inverse)"
+      padding: "0.375rem 0.75rem"
+      borderRadius: "var(--radius-md)"
+      fontSize: "var(--text-xs)"
+      shadow: "var(--shadow-md)"
+      maxWidth: "16rem"
+
+  badge:
+    base:
+      padding: "0.125rem 0.5rem"
+      borderRadius: "var(--radius-full)"
+      fontSize: "var(--text-xs)"
+      fontWeight: "var(--font-medium)"
+      lineHeight: "1.25"
+    variants:
+      success:
+        background: "rgb(5 150 105 / 0.1)"
+        color: "var(--color-success)"
+      warning:
+        background: "rgb(245 158 11 / 0.1)"
+        color: "var(--color-warning)"
+      error:
+        background: "rgb(220 38 38 / 0.1)"
+        color: "var(--color-error)"
+      info:
+        background: "rgb({{PRIMARY_RGB_BADGE}} / 0.1)"
+        color: "var(--color-info)"
+
+# Z-index scale
+zIndex:
+  base:     0
+  dropdown: 100
+  sticky:   200
+  fixed:    300
+  modal:    400
+  popover:  500
+  tooltip:  600
+  toast:    700
+  noise:    9999
+
+# Breakpoints (mobile-first)
+breakpoints:
+  sm:  "640px"
+  md:  "768px"
+  lg:  "1024px"
+  xl:  "1280px"
+  2xl: "1536px"
+
+# Dark mode overrides (prepared)
+dark:
+  colors:
+    background:
+      cream:       { oklch: "18% 0.02 250", hex: "#0f172a" }
+      card:        { oklch: "22% 0.03 250", hex: "#1e293b" }
+      hover:       { oklch: "25% 0.03 250", hex: "#27354d" }
+    text:
+      primary:     { oklch: "95% 0.01 250", hex: "#f1f5f9" }
+      secondary:   { oklch: "80% 0.02 250", hex: "#cbd5e1" }
+      muted:       { oklch: "65% 0.02 250", hex: "#94a3b8" }
+      inverse:     { oklch: "25% 0.02 250", hex: "#0f172a" }
+    border:
+      light:       { oklch: "30% 0.03 250", hex: "#334155" }
+      medium:      { oklch: "35% 0.03 250", hex: "#475569" }
+    primary:
+      50:  { oklch: "25% 0.03 {{PRIMARY_HUE}}", hex: "{{PRIMARY_900}}" }
+      100: { oklch: "30% 0.04 {{PRIMARY_HUE}}", hex: "{{PRIMARY_800}}" }
+      200: { oklch: "38% 0.04 {{PRIMARY_HUE}}", hex: "{{PRIMARY_700}}" }
+      300: { oklch: "45% 0.05 {{PRIMARY_HUE}}", hex: "{{PRIMARY_600}}" }
+      400: { oklch: "55% 0.05 {{PRIMARY_HUE}}", hex: "{{PRIMARY_500}}" }
+      500: { oklch: "65% 0.05 {{PRIMARY_HUE}}", hex: "{{PRIMARY_400}}" }
+      600: { oklch: "75% 0.04 {{PRIMARY_HUE}}", hex: "{{PRIMARY_300}}" }
+      700: { oklch: "85% 0.03 {{PRIMARY_HUE}}", hex: "{{PRIMARY_200}}" }
+      800: { oklch: "90% 0.02 {{PRIMARY_HUE}}", hex: "{{PRIMARY_100}}" }
+      900: { oklch: "95% 0.01 {{PRIMARY_HUE}}", hex: "{{PRIMARY_50}}" }
+---
+
+# Design Philosophy
+
+{{PROJECT_NAME}} design system balances professionalism with usability.
+
+## Color Philosophy
+
+### Primary: {{PRIMARY_COLOR_NAME}}
+
+The primary color `{{PRIMARY_500}}` was chosen for {{COLOR_RATIONALE}}.
+
+OKLCH parameters explain the perceptual qualities of this color.
+
+### Background: Warm White
+
+`#f8fafc` serves as the page background instead of pure white:
+
+- Paper-like texture for a natural feel
+- Eye comfort for long reading sessions
+- Layer building with white cards on cream background
+
+## Typography
+
+### Display Font: {{DISPLAY_FONT}}
+
+Used for headings and key data display.
+
+### Body Font: {{BODY_FONT}}
+
+Used for body text and UI elements.
+
+### Mono Font: JetBrains Mono
+
+Used for code blocks and technical content.
+
+## Spacing System
+
+Based on an 8px grid. All spacing tokens are multiples of 8.
+
+## Component Guidelines
+
+### Button
+
+- Radius: `sm` (4px) for controls
+- Variants: primary, secondary, ghost, outline
+- States: hover (shadow + darken), active (translateY), focus (ring)
+
+### Card
+
+- Radius: `lg` (8px) for containers
+- Shadows: warm shadows using primary color as source
+- Variants: elevated, flat, warm, interactive
+
+### Input
+
+- Default border: `border-medium`
+- Focus: primary-400 border + 2px ring
+- Error: red border + subtle red ring
+
+## Accessibility
+
+- WCAG 2.1 AA compliance
+- Minimum touch target: 44x44px
+- Keyboard navigation support
+- Focus visible indicators
+- Reduced motion support
+
+## Usage Guide
+
+1. Use semantic tokens over raw values
+2. Use 8px multiples for spacing
+3. Controls use `sm` radius, containers use `lg`
+4. Regular cards use `md` shadow, featured use `warm`
+
+---
+
+*Design System Version: 1.0*
+*Project: {{PROJECT_NAME}}*

@@ -1,0 +1,67 @@
+# Project Context
+
+## Overview
+
+{{PROJECT_NAME}} is a {{PROJECT_TYPE}} for {{TARGET_USERS}}. It uses {{FRONTEND_STACK}} on the frontend and {{BACKEND_STACK}} on the backend.
+
+---
+
+## Domain Glossary
+
+### {{TERM_1}}
+- **Definition**: {{TERM_1_DEFINITION}}
+- **Used in**: {{TERM_1_USAGE}}
+- **Related**: {{TERM_1_RELATED}}
+
+### {{TERM_2}}
+- **Definition**: {{TERM_2_DEFINITION}}
+- **Used in**: {{TERM_2_USAGE}}
+- **Related**: {{TERM_2_RELATED}}
+
+### {{TERM_3}}
+- **Definition**: {{TERM_3_DEFINITION}}
+- **Used in**: {{TERM_3_USAGE}}
+- **Related**: {{TERM_3_RELATED}}
+
+### {{TERM_4}}
+- **Definition**: {{TERM_4_DEFINITION}}
+- **Used in**: {{TERM_4_USAGE}}
+- **Related**: {{TERM_4_RELATED}}
+
+### {{TERM_5}}
+- **Definition**: {{TERM_5_DEFINITION}}
+- **Used in**: {{TERM_5_USAGE}}
+- **Related**: {{TERM_5_RELATED}}
+
+---
+
+## Technical Glossary
+
+### {{TECH_TERM_1}}
+- **Definition**: {{TECH_TERM_1_DEFINITION}}
+- **Used in**: {{TECH_TERM_1_USAGE}}
+- **Related**: {{TECH_TERM_1_RELATED}}
+
+### {{TECH_TERM_2}}
+- **Definition**: {{TECH_TERM_2_DEFINITION}}
+- **Used in**: {{TECH_TERM_2_USAGE}}
+- **Related**: {{TECH_TERM_2_RELATED}}
+
+### {{TECH_TERM_3}}
+- **Definition**: {{TECH_TERM_3_DEFINITION}}
+- **Used in**: {{TECH_TERM_3_USAGE}}
+- **Related**: {{TECH_TERM_3_RELATED}}
+
+---
+
+## Common Abbreviations
+
+| Abbreviation | Full Form | Context |
+|--------------|-----------|---------|
+| {{ABBREV_1}} | {{ABBREV_1_FULL}} | {{ABBREV_1_CONTEXT}} |
+| {{ABBREV_2}} | {{ABBREV_2_FULL}} | {{ABBREV_2_CONTEXT}} |
+| {{ABBREV_3}} | {{ABBREV_3_FULL}} | {{ABBREV_3_CONTEXT}} |
+
+---
+
+*This document establishes a shared vocabulary for the project team and AI assistants.*
