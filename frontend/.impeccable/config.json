@@ -1,0 +1,17 @@
+{
+  /**
+   * Impeccable 配置文件 - 教案管理系统 (Teaching Plan System)
+   * 
+   * 教育界面特别考虑：
+   * - 教案内容包含大量文本，行长度限制放宽至 100 字符
+   * - 保持 spotlight 效果以提供清晰的错误定位
+   * - 不禁用任何规则，确保所有反模式都能被检测
+   * 
+   * 注意：impeccable v2.1.8 仅支持全局配置，不支持 per-rule 的 severity、
+   * custom messages 或 auto-fix。如需自定义规则行为，请修改源代码或使用
+   * 规则抑制注释（如 <!-- impeccable-ignore:rule-id -->）。
+   */
+  "lineLengthMax": 100,
+  "spotlightBlur": true,
+  "disabledRules": []
+}

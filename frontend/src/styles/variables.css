@@ -1,88 +1,342 @@
 :root {
-  /* Primary - Slate green scale */
-  --color-primary-50: 244 247 245;
-  --color-primary-100: 233 238 235;
-  --color-primary-200: 209 221 213;
-  --color-primary-300: 183 198 188;
-  --color-primary-400: 133 153 140;
-  --color-primary-500: 100 114 105;
-  --color-primary-600: 67 85 73;
-  --color-primary-700: 54 69 59;
-  --color-primary-800: 47 60 52;
-  --color-primary-900: 31 49 40;
+  color-scheme: light dark;
 
-  /* Accent */
-  --color-secondary: 71 85 105;
-  --color-tertiary: 161 98 7;
+  /* ========================================
+     Colors - Primary (Slate green scale)
+     ======================================== */
+  --color-primary-50: oklch(97% 0.01 145);    /* #f4f7f5   rgb(244 247 245) */
+  --color-primary-100: oklch(94% 0.015 145);  /* #e9eeeb   rgb(233 238 235) */
+  --color-primary-200: oklch(88% 0.03 145);   /* #d1ddd5   rgb(209 221 213) */
+  --color-primary-300: oklch(80% 0.04 145);   /* #b7c6bc   rgb(183 198 188) */
+  --color-primary-400: oklch(65% 0.05 145);   /* #85998c   rgb(133 153 140) */
+  --color-primary-500: oklch(55% 0.05 145);   /* #647269   rgb(100 114 105) */
+  --color-primary-600: oklch(45% 0.05 145);   /* #435549   rgb(67 85 73) */
+  --color-primary-700: oklch(38% 0.04 145);   /* #36453b   rgb(54 69 59) */
+  --color-primary-800: oklch(33% 0.035 145);  /* #2f3c34   rgb(47 60 52) */
+  --color-primary-900: oklch(25% 0.03 145);   /* #1f3128   rgb(31 49 40) */
+
+  /* Neutral / Slate */
+  --color-neutral-50: oklch(98% 0.01 250);    /* #f8fafc   rgb(248 250 252) */
+  --color-neutral-100: oklch(96% 0.01 250);   /* #f1f5f9   rgb(241 245 249) */
+  --color-neutral-200: oklch(92% 0.02 250);   /* #e2e8f0   rgb(226 232 240) */
+  --color-neutral-300: oklch(86% 0.03 250);   /* #cbd5e1   rgb(203 213 225) */
+  --color-neutral-400: oklch(78% 0.04 250);   /* #94a3b8   rgb(148 163 184) */
+  --color-neutral-500: oklch(58% 0.04 250);   /* #64748b   rgb(100 116 139) */
+  --color-neutral-600: oklch(45% 0.03 250);   /* #475569   rgb(71 85 105) */
+  --color-neutral-700: oklch(37% 0.03 250);   /* #334155   rgb(51 65 85) */
+  --color-neutral-800: oklch(28% 0.03 250);   /* #1e293b   rgb(30 41 59) */
+  --color-neutral-900: oklch(25% 0.02 250);   /* #0f172a   rgb(15 23 42) */
 
   /* Semantic */
-  --color-success: 5 150 105;
-  --color-warning: 245 158 11;
-  --color-error: 220 38 38;
-  --color-info: 67 85 73;
+  --color-success: oklch(65% 0.15 145);       /* #059669   rgb(5 150 105) */
+  --color-warning: oklch(75% 0.12 85);        /* #f59e0b   rgb(245 158 11) */
+  --color-error: oklch(55% 0.18 25);          /* #dc2626   rgb(220 38 38) */
+  --color-info: oklch(45% 0.05 145);          /* #435549   rgb(67 85 73) */
+
+  /* Accent */
+  --color-accent-amber: oklch(60% 0.12 85);   /* #a16207   rgb(161 98 7) */
+
+  /* Legacy aliases (kept for backward compatibility) */
+  --color-secondary: oklch(45% 0.03 250);     /* alias for neutral-600 */
+  --color-tertiary: oklch(60% 0.12 85);       /* alias for accent-amber */
 
   /* Text */
-  --text-primary: 15 23 42;
-  --text-secondary: 51 65 85;
-  --text-muted: 100 116 139;
-  --text-inverse: 255 255 255;
+  --text-primary: oklch(25% 0.02 250);        /* #0f172a   rgb(15 23 42) */
+  --text-secondary: oklch(45% 0.03 250);      /* #334155   rgb(51 65 85) */
+  --text-muted: oklch(58% 0.04 250);          /* #64748b   rgb(100 116 139) */
+  --text-inverse: oklch(100% 0 0);            /* #ffffff   rgb(255 255 255) */
 
   /* Background */
-  --bg-cream: 248 250 252;
-  --bg-warm-white: 255 255 255;
-  --bg-card: 255 255 255;
-  --bg-hover: 241 245 249;
+  --bg-cream: oklch(98% 0.01 250);            /* #f8fafc   rgb(248 250 252) */
+  --bg-warm-white: oklch(100% 0 0);           /* #ffffff   rgb(255 255 255) */
+  --bg-card: oklch(100% 0 0);                 /* #ffffff   rgb(255 255 255) */
+  --bg-hover: oklch(96% 0.01 250);            /* #f1f5f9   rgb(241 245 249) */
 
   /* Border */
-  --border-light: 226 232 240;
-  --border-medium: 203 213 225;
+  --border-light: oklch(92% 0.02 250);        /* #e2e8f0   rgb(226 232 240) */
+  --border-medium: oklch(86% 0.03 250);       /* #cbd5e1   rgb(203 213 225) */
 
-  /* Shadow */
+  /* Editor-specific */
+  --editor-blockquote-bg: oklch(95% 0.015 145);      /* #eef3f0 */
+  --editor-code-bg: oklch(92% 0.02 250);             /* #e2e8f0 */
+  --editor-code-color: oklch(35% 0.03 250);          /* #1e293b */
+  --editor-pre-bg: oklch(25% 0.02 250);              /* #0f172a */
+  --editor-pre-color: oklch(98% 0.01 250);           /* #f8fafc */
+  --editor-toolbar-hover-bg: oklch(92% 0.02 250);    /* #e2e8f0 */
+  --editor-toolbar-hover-text: oklch(35% 0.03 250);  /* #1e293b */
+  --editor-toolbar-active-bg: oklch(94% 0.02 145);   /* #e6eeea */
+  --editor-toolbar-active-text: oklch(40% 0.04 145); /* #435549 */
+  --editor-selected-cell: rgba(100, 114, 105, 0.16); /* oklch(55% 0.05 145 / 0.16) */
+
+  /* Scrollbar */
+  --scrollbar-track: oklch(96% 0.01 250);      /* #f1f5f9 */
+  --scrollbar-thumb: oklch(58% 0.04 250);      /* #64748b */
+  --scrollbar-thumb-hover: oklch(45% 0.03 250); /* #475569 */
+
+  /* Selection */
+  --selection-bg: rgba(59, 130, 246, 0.2);     /* oklch(60% 0.15 250 / 0.2) */
+  --selection-text: oklch(25% 0.02 250);       /* #0f172a */
+
+  /* ========================================
+     Shadows (warm, paper-like)
+     ======================================== */
   --shadow-sm: 0 1px 2px 0 rgb(15 23 42 / 0.05);
   --shadow-md: 0 4px 6px -1px rgb(15 23 42 / 0.1);
   --shadow-lg: 0 10px 15px -3px rgb(15 23 42 / 0.12);
+  --shadow-xl: 0 20px 25px -5px rgb(15 23 42 / 0.15);
   --shadow-warm: 0 4px 20px -2px rgb(67 85 73 / 0.15);
   --shadow-warm-lg: 0 10px 40px -4px rgb(67 85 73 / 0.2);
+  --shadow-inner: inset 0 2px 4px 0 rgb(15 23 42 / 0.05);
 
-  /* Typography */
+  /* ========================================
+     Typography
+     ======================================== */
   --font-display: 'Noto Serif SC', 'Source Han Serif CN', Georgia, serif;
-  --font-body: 'Inter', 'Noto Sans SC', -apple-system, sans-serif;
-  --font-mono: 'JetBrains Mono', 'Fira Code', monospace;
+  --font-body: 'Inter', 'Noto Sans SC', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-mono: 'JetBrains Mono', 'Fira Code', 'Cascadia Code', monospace;
 
-  --text-xs: 0.75rem;
-  --text-sm: 0.875rem;
-  --text-base: 1rem;
-  --text-lg: 1.125rem;
-  --text-xl: 1.25rem;
-  --text-2xl: 1.5rem;
-  --text-3xl: 1.875rem;
-  --text-4xl: 2.25rem;
+  --text-xs: 0.75rem;    /* 12px - Captions, timestamps, badges */
+  --text-sm: 0.875rem;   /* 14px - Secondary text, labels, metadata */
+  --text-base: 1rem;     /* 16px - Body text, paragraphs, editor content */
+  --text-lg: 1.125rem;   /* 18px - Lead paragraphs, emphasis */
+  --text-xl: 1.25rem;    /* 20px - Subsection titles, card headers */
+  --text-2xl: 1.5rem;    /* 24px - Section headings, dialog titles */
+  --text-3xl: 1.875rem;  /* 30px - Page titles, major headings */
+  --text-4xl: 2.25rem;   /* 36px - Hero titles, display text */
 
   --font-normal: 400;
   --font-medium: 500;
   --font-semibold: 600;
   --font-bold: 700;
 
-  --leading-tight: 1.25;
-  --leading-normal: 1.5;
-  --leading-relaxed: 1.625;
+  --leading-tight: 1.25;    /* Headings, UI labels */
+  --leading-normal: 1.5;    /* Standard body */
+  --leading-relaxed: 1.625; /* Long-form reading, editor */
 
-  /* Spacing */
-  --space-1: 0.25rem;
-  --space-2: 0.5rem;
-  --space-3: 0.75rem;
-  --space-4: 1rem;
-  --space-5: 1.25rem;
-  --space-6: 1.5rem;
-  --space-8: 2rem;
-  --space-10: 2.5rem;
-  --space-12: 3rem;
-  --space-16: 4rem;
+  /* ========================================
+     Spacing (8px base grid)
+     ======================================== */
+  --space-0: 0;
+  --space-1: 0.25rem;    /* 4px   - Icons, tight gaps */
+  --space-2: 0.5rem;     /* 8px   - Component inner gaps */
+  --space-3: 0.75rem;    /* 12px  - Small padding */
+  --space-4: 1rem;       /* 16px  - Card padding, form gaps */
+  --space-5: 1.25rem;    /* 20px  - Medium padding */
+  --space-6: 1.5rem;     /* 24px  - Card sections */
+  --space-8: 2rem;       /* 32px  - Between cards, modules */
+  --space-10: 2.5rem;    /* 40px  - Section gaps */
+  --space-12: 3rem;      /* 48px  - Page sections */
+  --space-16: 4rem;      /* 64px  - Large section dividers */
+  --space-20: 5rem;      /* 80px  */
+  --space-24: 6rem;      /* 96px  */
+  --space-32: 8rem;      /* 128px */
+  --space-40: 10rem;     /* 160px */
+  --space-48: 12rem;     /* 192px */
+  --space-56: 14rem;     /* 224px */
+  --space-64: 16rem;     /* 256px */
 
-  /* Radius */
-  --radius-sm: 0.25rem;
-  --radius-md: 0.375rem;
-  --radius-lg: 0.5rem;
-  --radius-xl: 0.625rem;
-  --radius-full: 9999px;
+  /* ========================================
+     Border Radius
+     ======================================== */
+  --radius-none: 0;
+  --radius-sm: 0.25rem;    /* 4px  - Buttons, tags, chips */
+  --radius-md: 0.375rem;   /* 6px  - Input fields, small cards */
+  --radius-lg: 0.5rem;     /* 8px  - Cards, panels, modals */
+  --radius-xl: 0.625rem;   /* 10px - Large cards, feature containers */
+  --radius-2xl: 0.75rem;   /* 12px - Hero sections */
+  --radius-3xl: 1rem;      /* 16px - Full panels */
+  --radius-full: 9999px;   /* Pill-shaped buttons, avatars */
+
+  /* ========================================
+     Animation / Motion
+     ======================================== */
+  --duration-fast: 150ms;
+  --duration-normal: 200ms;
+  --duration-slow: 300ms;
+  --duration-slower: 500ms;
+  --duration-emphasis: 600ms;
+
+  --easing-default: cubic-bezier(0.4, 0, 0.2, 1);           /* ease-in-out */
+  --easing-ease-in: cubic-bezier(0.4, 0, 1, 1);
+  --easing-ease-out: cubic-bezier(0, 0, 0.2, 1);
+  --easing-bounce: cubic-bezier(0.16, 1, 0.3, 1);           /* Slight overshoot */
+  --easing-spring: cubic-bezier(0.34, 1.56, 0.64, 1);       /* Playful bounce */
+
+  /* ========================================
+     Z-Index Scale
+     ======================================== */
+  --z-base: 0;
+  --z-dropdown: 100;
+  --z-sticky: 200;
+  --z-fixed: 300;
+  --z-modal: 400;
+  --z-popover: 500;
+  --z-tooltip: 600;
+  --z-toast: 700;
+  --z-noise: 9999;
+}
+
+/* ========================================
+   Dark Mode
+   ======================================== */
+@media (prefers-color-scheme: dark) {
+  :root {
+    /* Background */
+    --bg-cream: oklch(18% 0.02 250);         /* #0f172a */
+    --bg-card: oklch(22% 0.03 250);          /* #1e293b */
+    --bg-hover: oklch(25% 0.03 250);         /* #27354d */
+    --bg-warm-white: oklch(18% 0.02 250);    /* #0f172a */
+
+    /* Text */
+    --text-primary: oklch(95% 0.01 250);     /* #f1f5f9 */
+    --text-secondary: oklch(80% 0.02 250);   /* #cbd5e1 */
+    --text-muted: oklch(65% 0.02 250);       /* #94a3b8 */
+    --text-inverse: oklch(25% 0.02 250);     /* #0f172a */
+
+    /* Border */
+    --border-light: oklch(30% 0.03 250);     /* #334155 */
+    --border-medium: oklch(35% 0.03 250);    /* #475569 */
+
+    /* Primary (inverted for dark mode) */
+    --color-primary-50: oklch(25% 0.03 145);  /* #1f3128 */
+    --color-primary-100: oklch(30% 0.04 145); /* #2f3c34 */
+    --color-primary-200: oklch(38% 0.04 145); /* #36453b */
+    --color-primary-300: oklch(45% 0.05 145); /* #435549 */
+    --color-primary-400: oklch(55% 0.05 145); /* #647269 */
+    --color-primary-500: oklch(65% 0.05 145); /* #85998c */
+    --color-primary-600: oklch(75% 0.04 145); /* #b7c6bc */
+    --color-primary-700: oklch(85% 0.03 145); /* #d1ddd5 */
+    --color-primary-800: oklch(90% 0.02 145); /* #e9eeeb */
+    --color-primary-900: oklch(95% 0.01 145); /* #f4f7f5 */
+
+    /* Neutral (inverted for dark mode) */
+    --color-neutral-50: oklch(25% 0.02 250);  /* #0f172a */
+    --color-neutral-100: oklch(28% 0.03 250); /* #1e293b */
+    --color-neutral-200: oklch(30% 0.03 250); /* #334155 */
+    --color-neutral-300: oklch(35% 0.03 250); /* #475569 */
+    --color-neutral-400: oklch(45% 0.03 250); /* #64748b */
+    --color-neutral-500: oklch(58% 0.03 250); /* #94a3b8 */
+    --color-neutral-600: oklch(70% 0.02 250); /* #cbd5e1 */
+    --color-neutral-700: oklch(80% 0.02 250); /* #e2e8f0 */
+    --color-neutral-800: oklch(90% 0.01 250); /* #f1f5f9 */
+    --color-neutral-900: oklch(95% 0.01 250); /* #f8fafc */
+
+    /* Semantic (adjusted for dark mode) */
+    --color-success: oklch(70% 0.15 145);     /* Brighter emerald */
+    --color-warning: oklch(80% 0.12 85);      /* Brighter amber */
+    --color-error: oklch(65% 0.18 25);        /* Brighter red */
+    --color-info: oklch(70% 0.05 145);        /* Brighter slate green */
+
+    /* Shadows in dark mode: pure black + higher transparency */
+    --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.2);
+    --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.3);
+    --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.4);
+    --shadow-xl: 0 20px 25px -5px rgb(0 0 0 / 0.5);
+    --shadow-warm: 0 4px 20px -2px rgb(0 0 0 / 0.3);
+    --shadow-warm-lg: 0 10px 40px -4px rgb(0 0 0 / 0.4);
+    --shadow-inner: inset 0 2px 4px 0 rgb(0 0 0 / 0.2);
+
+    /* Editor (dark mode) */
+    --editor-blockquote-bg: oklch(20% 0.02 145);
+    --editor-code-bg: oklch(22% 0.02 250);
+    --editor-code-color: oklch(90% 0.01 250);
+    --editor-pre-bg: oklch(15% 0.01 250);
+    --editor-pre-color: oklch(95% 0.01 250);
+    --editor-toolbar-hover-bg: oklch(25% 0.03 250);
+    --editor-toolbar-hover-text: oklch(90% 0.01 250);
+    --editor-toolbar-active-bg: oklch(22% 0.03 145);
+    --editor-toolbar-active-text: oklch(80% 0.03 145);
+    --editor-selected-cell: rgba(183, 198, 188, 0.25);
+
+    /* Scrollbar (dark mode) */
+    --scrollbar-track: oklch(22% 0.02 250);
+    --scrollbar-thumb: oklch(45% 0.03 250);
+    --scrollbar-thumb-hover: oklch(55% 0.03 250);
+
+    /* Selection (dark mode) */
+    --selection-bg: rgba(96, 165, 250, 0.25);
+    --selection-text: oklch(95% 0.01 250);
+  }
+}
+
+/* ========================================
+   Keyframe Animations
+   ======================================== */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes float {
+  0% {
+    transform: translate(0, 0) rotate(0deg);
+  }
+  33% {
+    transform: translate(16px, -20px) rotate(2deg);
+  }
+  66% {
+    transform: translate(-10px, 14px) rotate(-2deg);
+  }
+  100% {
+    transform: translate(0, 0) rotate(0deg);
+  }
+}
+
+@keyframes floatDelayed {
+  0% {
+    transform: translate(0, 0) rotate(0deg);
+  }
+  33% {
+    transform: translate(16px, -20px) rotate(2deg);
+  }
+  66% {
+    transform: translate(-10px, 14px) rotate(-2deg);
+  }
+  100% {
+    transform: translate(0, 0) rotate(0deg);
+  }
+}
+
+/* ========================================
+   Stagger Animation Utilities
+   ======================================== */
+.stagger-1 {
+  animation-delay: 0.1s;
+}
+
+.stagger-2 {
+  animation-delay: 0.2s;
+}
+
+.stagger-3 {
+  animation-delay: 0.3s;
+}
+
+/* ========================================
+   Reduced Motion
+   ======================================== */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
 }
