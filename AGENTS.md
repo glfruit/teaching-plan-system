@@ -501,6 +501,226 @@ cd backend && bun run db:generate
 cd frontend && npx vue-tsc --noEmit
 ```
 
+## 前端设计开发工作流
+
+本项目采用三位一体的前端开发工作流，将设计规范、设计审计与行为约束整合为统一的开发节奏。
+
+### 工作流概述
+
+三位一体的核心思想：**design.md 定义规范，impeccable 强制执行，Matt Pocock skills 约束行为**。
+
+```
+teach → shape → craft → audit → polish
+  ↑_________________________________↓
+```
+
+- **design.md**（[`DESIGN.md`](./DESIGN.md)）是设计规范的唯一事实来源，包含颜色、字体、间距、组件 primitives 等 token 定义。它回答"设计应该长什么样"。
+- **impeccable**（[`frontend/.impeccable/config.json`](./frontend/.impeccable/config.json)）是设计审计工具，扫描代码中的反模式（如纯黑纯白、灰底彩色文字、过度圆角等）。它回答"代码是否符合设计规范"。
+- **Matt Pocock skills**（见 [`docs/adr/ADR-001-matt-pocock-skills-integration.md`](./docs/adr/ADR-001-matt-pocock-skills-integration.md)）是行为层 guardrails，防止 AI 编程助手在实现过程中出现四种典型失败：stub filling（留空占位）、wrong abstractions（过度抽象）、yak shaving（剪牦牛毛）、giving up（中途放弃）。它们回答"如何正确地把设计实现出来"。
+
+三者相互独立又彼此配合：design.md 提供标准，impeccable 做静态检查，Matt Pocock skills 在执行阶段提供行为纪律。
+
+### design-md 工作流（设计规范）
+
+在 `frontend/package.json` 中已预置以下脚本：
+
+```bash
+#  lint DESIGN.md 语法与 token 一致性
+npm run design:teach    # npx design.md lint ../DESIGN.md
+
+#  生成设计 spec 摘要
+npm run design:shape    # npx design.md spec
+
+#  导出 Tailwind CSS 变量到项目
+npm run design:craft    # npx design.md export --format tailwind ../DESIGN.md
+
+#  一键执行全部设计流程
+npm run design:all      # 依次执行 teach → audit → polish
+```
+
+**何时使用**：
+- 开始任何 UI 工作之前，先运行 `npm run design:shape` 确认当前 DESIGN.md 状态
+- 修改颜色、字体、间距等 token 后，运行 `npm run design:craft` 同步到 Tailwind 配置
+- 新建页面或组件前，查阅 [`DESIGN.md`](./DESIGN.md) 中的组件 primitives（button、card、input、dialog 等）
+- 需要理解产品调性时，阅读 [`PRODUCT.md`](./PRODUCT.md) 的品牌关键词与设计原则
+- 遇到领域术语歧义时，查阅 [`CONTEXT.md`](./CONTEXT.md) 的领域词汇表
+
+**输出物**：
+- `DESIGN.md` 更新后的 token 定义
+- 同步到 Tailwind CSS 的 CSS 变量（如 `--color-primary-500`、`--shadow-warm` 等）
+
+### impeccable 工作流（设计审计）
+
+impeccable 扫描源码中的视觉反模式，确保实现与设计规范一致。
+
+```bash
+# 检测反模式（在 frontend/ 目录执行）
+bunx impeccable detect src/
+
+# 或运行 package.json 中的快捷命令
+npm run design:audit    # npx impeccable detect src/
+
+# 安装 impeccable 推荐的 skills 作为设计 guardrails
+npm run design:fix      # npx impeccable skills install
+```
+
+**检测规则**（部分）：
+- `pure-black-white` — 禁止在 UI 中使用纯黑（`#000000`）或纯白（`#ffffff`），应使用 `neutral-900` 或 `warm-white`
+- `gray-on-color` — 禁止在彩色背景上使用灰色文字，应使用与背景同色相的深色文字
+- `overused-font` — 禁止滥用特殊字体，正文必须回退到 `Inter` / `Noto Sans SC`
+- `bounce-easing` — 检测不恰当的弹跳缓动，确保动画使用 `cubic-bezier(0.4, 0, 0.2, 1)` 等规范缓动
+- `overused-radius` — 禁止过度圆角，按钮应保持 4px，卡片 8px，避免全圆角按钮破坏专业感
+
+**何时使用**：
+- 完成 UI 实现后、提交代码前，必须运行 `bunx impeccable detect src/`
+- 发现反模式时，优先使用 `DESIGN.md` 中的 token 手动修复；复杂场景可运行 `npm run design:fix`
+- 配置调整见 [`frontend/.impeccable/config.json`](./frontend/.impeccable/config.json)
+
+### Matt Pocock Skills 工作流（行为约束）
+
+Matt Pocock skills 是轻量级行为 guardrails（每个约 100 行），在项目已有 ECC skills 和 OpenCode superpowers 基础上，补充 AI 执行纪律。
+
+**六个核心技能及触发时机**：
+
+| 技能 | 触发时机 | 解决什么问题 |
+|------|----------|-------------|
+| `mattpocock-tdd` | 编写新功能之前 | 禁止 stub filling，强制 RED → GREEN → REFACTOR，垂直切片而非水平切片 |
+| `mattpocock-diagnose` | 遇到 bug 时 | 防止 yak shaving，强制根因分析 → 假设验证 → 定点修复 |
+| `mattpocock-grill-me` | 提交代码前 | 防止 giving up，强制 AI 自我审查代码质量，找出隐藏问题 |
+| `mattpocock-grill-with-docs` | 审查 API / 组件契约时 | 防止接口定义模糊，强制对照文档验证实现一致性 |
+| `mattpocock-architecture` | 新增模块或重构时 | 防止 wrong abstractions，强制深度模块思考（deep modules） |
+| `mattpocock-zoom-out` | 评审 PR 或大规模重构时 | 防止陷入细节，强制先回顾整体目标再动手 |
+
+**与现有技能的共存策略**：
+- **ECC skills**（如 `frontend-patterns`、`docker-patterns`、`security-review`）仍负责领域知识——告诉你 Vue 3 或 Docker 的 best practices
+- **OpenCode superpowers**（如 `brainstorming`、`test-driven-development`）仍负责工作流编排—— feature 开始前的脑暴、计划分解
+- **Matt Pocock skills** 填补行为空白——确保 ECC 和 superpowers 的指令被正确执行，不走样
+
+调用优先级：
+1. OpenCode superpowers 作为工作流入口（如 `/superpowers/test-driven-development`）
+2. Matt Pocock skills 作为实现阶段的行为约束（如 `mattpocock-tdd` 接管 RED/GREEN/REFACTOR 节奏）
+3. ECC skills 作为领域知识库（如实现 Docker 配置时加载 `docker-patterns`）
+
+### 完整工作流示例
+
+以"新增一个数据分析图表组件（QualityChart）"为例：
+
+**Step 1 — 行为约束启动**
+调用 `mattpocock-tdd`，强制先写测试再实现。生成 `QualityChart.spec.ts`，定义 props 接口与渲染断言。
+
+**Step 2 — 设计规范确认**
+```bash
+cd frontend
+npm run design:shape
+```
+查阅 `DESIGN.md` 中图表相关 token：
+- 语义色：`--color-success`（Emerald）、`--color-warning`（Amber）
+- 卡片阴影：`--shadow-warm` 用于图表容器
+- 字体：`--font-body` 用于标签，`--font-display` 用于标题
+
+**Step 3 — 组件实现**
+使用 Tailwind CSS + 设计 token 实现：
+```vue
+<template>
+  <div class="bg-card rounded-lg shadow-warm p-6">
+    <h3 class="font-display text-xl text-primary mb-4">教案质量评分</h3>
+    <div ref="chartRef" class="h-64" />
+  </div>
+</template>
+```
+
+**Step 4 — 设计审计**
+```bash
+bunx impeccable detect src/components/analytics/
+```
+确保没有使用 `#000` 或 `#fff`，没有过度圆角，没有灰底彩色文字。
+
+**Step 5 — 自我审查**
+调用 `mattpocock-grill-me`，审查组件：
+- Props 是否有完整类型定义？
+- 是否处理了 loading / error 状态？
+- 图表销毁时是否释放了 ECharts 实例？
+- 颜色是否全部使用 token 而非硬编码？
+
+**Step 6 — 提交**
+```bash
+git add src/components/analytics/QualityChart.vue
+git commit -m "feat(analytics): add quality score chart component
+
+- Use DESIGN.md tokens for colors and shadows
+- Pass impeccable audit with zero violations
+- Include unit tests with 85%+ coverage"
+```
+
+### 新项目复用指南
+
+将本工作流迁移到新项目时，复制以下文件并安装对应工具：
+
+**1. 复制文件**
+```bash
+# 设计系统配置
+cp frontend/.impeccable/config.json    new-project/.impeccable/config.json
+
+# 设计规范模板
+cp DESIGN.md                           new-project/DESIGN.md
+
+# 产品设计上下文
+cp PRODUCT.md                          new-project/PRODUCT.md
+
+# 领域语言文档
+cp CONTEXT.md                          new-project/CONTEXT.md
+```
+
+**2. 添加 npm scripts**
+在 `frontend/package.json` 的 `scripts` 段追加：
+```json
+{
+  "design:teach": "npx design.md lint ../DESIGN.md",
+  "design:shape": "npx design.md spec",
+  "design:craft": "npx design.md export --format tailwind ../DESIGN.md",
+  "design:audit": "npx impeccable detect src/",
+  "design:polish": "npx impeccable skills check",
+  "design:fix": "npx impeccable skills install",
+  "design:all": "npm run design:teach && npm run design:audit && npm run design:polish"
+}
+```
+
+**3. 安装依赖**
+```bash
+cd new-project/frontend
+npm install -D @google/design.md impeccable
+```
+
+**4. 安装 Matt Pocock skills**
+```bash
+git clone https://github.com/mattpocock/skills.git /tmp/mattpocock-skills
+cp -r /tmp/mattpocock-skills/skills/* ~/.claude/skills/
+```
+
+推荐的 6 个技能（按使用频率排序）：
+1. `mattpocock-tdd` — 必备，所有功能开发前加载
+2. `mattpocock-grill-me` — 必备，提交前加载
+3. `mattpocock-diagnose` — 调试时加载
+4. `mattpocock-architecture` — 新增模块时加载
+5. `mattpocock-grill-with-docs` — 接口评审时加载
+6. `mattpocock-zoom-out` — PR 评审时加载
+
+**5. 安装 ECC 领域技能（按需）**
+根据新项目技术栈，从 ECC skills 库中选择：
+- Vue 3 项目：`frontend-patterns`、`frontend-design`
+- React 项目：`frontend-patterns`、`remotion-video-creation`
+- 全栈项目：`docker-patterns`、`backend-patterns`、`api-design`
+- 需要数据库：`postgres-patterns`、`jpa-patterns`
+
+**6. 首次初始化流程**
+```bash
+cd new-project/frontend
+npm run design:craft    # 导出 Tailwind token
+npm run design:audit    # 基线扫描，确认无既有反模式
+```
+
+至此，新项目的三位一体前端工作流就绪。每次功能开发遵循：启动行为约束 → 查阅设计规范 → 实现 → 审计 → 自我审查 → 提交的循环。
+
 ## 参考资料
 
 - [项目 README](./README.md)
