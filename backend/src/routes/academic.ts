@@ -906,14 +906,20 @@ export const academicRoutes = new Elysia()
   .post(
     '/course-offerings',
     async ({ user, body, set }) => {
-      ensureAdmin(user?.role, set)
+      let teacherId: string
+
+      if (user?.role === 'ADMIN') {
+        teacherId = body.teacherId || user!.userId
+      } else {
+        teacherId = user!.userId
+      }
 
       const offering = await prisma.courseOffering.create({
         data: {
           courseId: body.courseId,
           semesterId: body.semesterId,
           className: body.className.trim(),
-          teacherId: body.teacherId,
+          teacherId,
           weeklyHours: body.weeklyHours,
           totalWeeks: body.totalWeeks,
           status: body.status || 'PLANNING',
@@ -931,7 +937,7 @@ export const academicRoutes = new Elysia()
         courseId: t.String(),
         semesterId: t.String(),
         className: t.String({ minLength: 1, maxLength: 120 }),
-        teacherId: t.String(),
+        teacherId: t.Optional(t.String()),
         weeklyHours: t.Optional(t.Number({ minimum: 0 })),
         totalWeeks: t.Optional(t.Number({ minimum: 0 })),
         status: t.Optional(t.Union([t.Literal('PLANNING'), t.Literal('ACTIVE'), t.Literal('CLOSED')])),
