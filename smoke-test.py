@@ -91,8 +91,9 @@ for ep in ["workload", "execution", "quality"]:
     code, data = req("GET", f"/analytics/{ep}", token=token)
     ok = data.get("success", False)
     check(f"GET /analytics/{ep} → success={ok}", code == 200 and ok)
-code, _ = req("GET", "/analytics/trends", token=token)
-check(f"GET /analytics/trends → {code} (TODO: route not implemented)", code == 200)
+code, data = req("GET", "/analytics/trend", token=token)
+ok = data.get("success", False)
+check(f"GET /analytics/trend → success={ok}", code == 200 and ok)
 
 # 10. Templates
 print("\n── 模板 ──")
@@ -100,10 +101,11 @@ code, data = req("GET", "/plan-templates", token=token)
 ok = data.get("success", False)
 check(f"GET /plan-templates → success={ok}", code == 200 and ok)
 
-# 11. Export preview (TODO: route not implemented)
+# 11. Export preview (needs :id in URL path)
 print("\n── 导出 ──")
-code, _ = req("POST", "/export/preview", {"id": plan_id}, token=token)
-check(f"POST /export/preview → {code} (TODO: route not implemented)", code == 200)
+code, data = req("POST", f"/export/preview/{plan_id}", token=token)
+ok = data.get("success", False)
+check(f"POST /export/preview/:id → success={ok}", code == 200 and ok)
 
 # 12. Cleanup
 print("\n── 清理 ──")
