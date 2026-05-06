@@ -1029,22 +1029,6 @@ const createDefaultDeliveryTemplateMeta = (): DeliveryTemplateMeta => ({
   remarks: '',
 })
 
-const createDefaultDeliveryWeekDraft = (): DeliveryWeekDraft => ({
-  sequenceNo: 1,
-  weekNo: 1,
-  hours: 4,
-  grouping: '',
-  teachingMode: '',
-  unitOrTask: '',
-  ideologicalElements: '',
-  integrationMethod: '',
-  theoreticalPoints: '',
-  practiceProject: '',
-  practiceInstructor: '',
-  remarks: '',
-  linkedStandardTopicIds: [],
-})
-
 const normalizeStandardTemplateRow = (value: unknown): StandardTemplateRow => {
   if (!value || typeof value !== 'object') {
     return createEmptyStandardTemplateRow()
@@ -1070,7 +1054,7 @@ const normalizeStandardTemplateContent = (value: unknown): StandardTemplateConte
   }
   const raw = value as Record<string, unknown>
   const readText = (key: keyof StandardTemplateContent): string =>
-    typeof raw[key] === 'string' ? (raw[key] as string) : defaults[key]
+    typeof raw[key] === 'string' ? (raw[key] as string) : (defaults[key] as string)
   const readRows = (key: 'selectionSuggestionRows' | 'hourSuggestionRows'): StandardTemplateRow[] => {
     const source = Array.isArray(raw[key]) ? raw[key] : defaults[key]
     const rows = source

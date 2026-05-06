@@ -1,14 +1,6 @@
 <template>
-  <div class="min-h-screen bg-slate-50">
-    <NavBar
-      :username="authStore.user?.username || ''"
-      :is-admin="authStore.isAdmin"
-      @new="router.push('/editor')"
-      @logout="handleLogout"
-    />
-
-    <main class="max-w-[1200px] mx-auto px-4 sm:px-8 lg:px-12 py-10">
-      <PageHeader title="数据分析" subtitle="查看您的教案数据趋势和统计信息" />
+  <main class="max-w-[1200px] mx-auto px-4 sm:px-8 lg:px-12 py-10">
+    <PageHeader title="数据分析" subtitle="查看您的教案数据趋势和统计信息" />
 
       <div v-if="isLoading" class="flex items-center justify-center py-24">
         <div class="flex items-center gap-3 text-slate-600">
@@ -221,12 +213,10 @@
 
 <script setup lang="ts">
 import { ref, computed, onMounted, onUnmounted, nextTick } from 'vue'
-import { useRouter } from 'vue-router'
 import { type ECharts, graphic, init, use } from 'echarts/core'
 import { LineChart } from 'echarts/charts'
 import { GridComponent, TooltipComponent } from 'echarts/components'
 import { CanvasRenderer } from 'echarts/renderers'
-import { useAuthStore } from '../stores/auth'
 import {
   getAnalytics,
   exportAnalytics,
@@ -235,16 +225,12 @@ import {
   type TeachingChainAnalytics,
 } from '../api/analytics'
 import { buildAnalyticsSummary, normalizeTrendPoints } from './analytics-view-model'
-import NavBar from '../components/layout/NavBar.vue'
 import PageHeader from '../components/layout/PageHeader.vue'
 import BaseCard from '../components/ui/BaseCard.vue'
 import BaseButton from '../components/ui/BaseButton.vue'
 import StatCard from '../components/ui/StatCard.vue'
 
 use([LineChart, GridComponent, TooltipComponent, CanvasRenderer])
-
-const router = useRouter()
-const authStore = useAuthStore()
 
 const chartRef = ref<HTMLElement | null>(null)
 let chart: ECharts | null = null
@@ -421,11 +407,6 @@ const initChart = () => {
       },
     ],
   })
-}
-
-const handleLogout = () => {
-  authStore.logout()
-  router.push('/login')
 }
 
 const handleExport = async () => {

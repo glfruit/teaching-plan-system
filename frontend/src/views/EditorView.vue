@@ -16,73 +16,17 @@
             
             <div class="min-w-0">
               <h1 class="text-base sm:text-lg font-semibold text-slate-800 truncate">{{ editorPageTitle }}</h1>
-              <p class="hidden lg:block text-xs text-[#647269] truncate">{{ contentSourceLabel }} · {{ editorStatusText }}</p>
-              <p v-if="localDraftMessage" class="hidden xl:block text-[11px] text-emerald-600 truncate max-w-[24rem]">{{ localDraftMessage }}</p>
+              <CourseSemesterClassBar
+                :source-label="contentSourceLabel"
+                :status-text="editorStatusText"
+                :draft-message="localDraftMessage"
+              />
             </div>
           </div>
           
           <div class="flex items-center gap-2">
-            <!-- Desktop Buttons -->
-            <div class="hidden sm:flex items-center gap-3">
-              <button
-                @click="handleToggleFocusMode"
-                class="inline-flex items-center gap-1.5 px-4 py-2 text-slate-700 bg-white border border-slate-300 rounded hover:bg-slate-50 transition-colors font-medium"
-                :class="isFocusMode ? 'border-emerald-300 bg-emerald-50 text-emerald-700' : ''"
-              >
-                <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 7h16M7 4h10M7 20h10M4 17h16" />
-                </svg>
-                <span>{{ isFocusMode ? '退出专注' : '专注模式' }}</span>
-              </button>
-              <button
-                @click="showTemplatePanel = !showTemplatePanel"
-                :disabled="isFocusMode"
-                class="inline-flex items-center gap-1.5 px-4 py-2 text-slate-700 bg-white border border-slate-300 rounded hover:bg-slate-50 transition-colors font-medium"
-                :class="isFocusMode ? 'cursor-not-allowed opacity-50' : ''"
-              >
-                <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5 5.145 5 3.118 5.87 2 7.124v11.502C3.118 17.37 5.145 16.5 7.5 16.5c1.746 0 3.332.477 4.5 1.253m0-11.5C13.168 5.477 14.754 5 16.5 5c2.355 0 4.382.87 5.5 2.124v11.502C20.882 17.37 18.855 16.5 16.5 16.5c-1.746 0-3.332.477-4.5 1.253" />
-                </svg>
-                <span>{{ showTemplatePanel ? '收起模板' : '模板库' }}</span>
-              </button>
-
-              <button
-                v-if="isEditing"
-                @click="handleExport"
-                class="px-4 py-2 text-slate-700 bg-white border border-slate-300 rounded hover:bg-slate-50 transition-colors font-medium"
-              >
-                导出 Word
-              </button>
-              
-              <button
-                v-if="canPublishCurrentDocument"
-                @click="handlePublish"
-                :disabled="isEditorSaving"
-                class="px-4 py-2 bg-emerald-600 text-white rounded hover:bg-emerald-700 transition-colors font-medium disabled:opacity-50 shadow-sm"
-              >
-                {{ publishButtonText }}
-              </button>
-
-              <button
-                @click="handleOpenDraftDialog"
-                class="inline-flex items-center gap-1.5 px-4 py-2 text-slate-700 bg-white border border-slate-300 rounded hover:bg-slate-50 transition-colors font-medium"
-              >
-                <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 8h14M7 8v11a2 2 0 002 2h6a2 2 0 002-2V8m-9 0V6a2 2 0 012-2h4a2 2 0 012 2v2" />
-                </svg>
-                <span>草稿箱</span>
-              </button>
-
-              <button
-                @click="handleOpenShortcutDialog"
-                class="inline-flex items-center gap-1.5 px-4 py-2 text-slate-700 bg-white border border-slate-300 rounded hover:bg-slate-50 transition-colors font-medium"
-              >
-                <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 8h10M7 12h3m2 0h5m-9 4h3m2 0h3M5 5h14a2 2 0 012 2v10a2 2 0 01-2 2H5a2 2 0 01-2-2V7a2 2 0 012-2z" />
-                </svg>
-                <span>快捷键</span>
-              </button>
-              
+            <!-- Desktop Buttons: Save + More Menu -->
+            <div class="hidden sm:flex items-center gap-2">
               <button
                 @click="handleSave"
                 :disabled="isEditorSaving || !isFormValid"
@@ -90,6 +34,20 @@
               >
                 {{ isEditorSaving ? '保存中...' : '保存' }}
               </button>
+              <EditorMoreMenu
+                :is-focus-mode="isFocusMode"
+                :show-template-panel="showTemplatePanel"
+                :is-editing="isEditing"
+                :can-publish="canPublishCurrentDocument"
+                :is-saving="isEditorSaving"
+                :publish-button-text="publishButtonText"
+                @toggle-focus-mode="handleToggleFocusMode"
+                @toggle-template-panel="showTemplatePanel = !showTemplatePanel"
+                @export-word="handleExport"
+                @publish="handlePublish"
+                @open-draft-dialog="handleOpenDraftDialog"
+                @open-shortcut-dialog="handleOpenShortcutDialog"
+              />
             </div>
 
             <button
@@ -1715,14 +1673,17 @@
         </p>
         <div
           id="editor-section-content-objectives"
-          v-show="!isEditorSectionCollapsedForView('objectives')"
+          v-if="shouldMountEditor('design')"
+          v-show="shouldShowEditor('design') && !isEditorSectionCollapsedForView('objectives')"
           class="mt-4"
         >
-          <TipTapEditor
-            v-model="form.objectives"
-            v-model:modelJson="form.contentJson.objectives"
-            :shortcut-config="tiptapShortcutConfig"
-          />
+          <keep-alive>
+            <TipTapEditor
+              v-model="form.objectives"
+              v-model:modelJson="form.contentJson.objectives"
+              :shortcut-config="tiptapShortcutConfig"
+            />
+          </keep-alive>
         </div>
       </section>
 
@@ -1753,14 +1714,17 @@
         </p>
         <div
           id="editor-section-content-keypoints"
-          v-show="!isEditorSectionCollapsedForView('keyPoints')"
+          v-if="shouldMountEditor('design')"
+          v-show="shouldShowEditor('design') && !isEditorSectionCollapsedForView('keyPoints')"
           class="mt-4"
         >
-          <TipTapEditor
-            v-model="form.keyPoints"
-            v-model:modelJson="form.contentJson.keyPoints"
-            :shortcut-config="tiptapShortcutConfig"
-          />
+          <keep-alive>
+            <TipTapEditor
+              v-model="form.keyPoints"
+              v-model:modelJson="form.contentJson.keyPoints"
+              :shortcut-config="tiptapShortcutConfig"
+            />
+          </keep-alive>
         </div>
       </section>
 
@@ -2047,15 +2011,17 @@
           已收起，点击“展开”继续编辑。
         </p>
         <div
-          id="editor-section-content-process"
-          v-show="!isEditorSectionCollapsedForView('process')"
+          v-if="shouldMountEditor('process')"
+          v-show="shouldShowEditor('process')"
           class="mt-4"
         >
-          <TipTapEditor
-            v-model="form.process"
-            v-model:modelJson="form.contentJson.process"
-            :shortcut-config="tiptapShortcutConfig"
-          />
+          <keep-alive>
+            <TipTapEditor
+              v-model="form.process"
+              v-model:modelJson="form.contentJson.process"
+              :shortcut-config="tiptapShortcutConfig"
+            />
+          </keep-alive>
         </div>
       </section>
 
@@ -2123,15 +2089,17 @@
           已收起，点击“展开”继续编辑。
         </p>
         <div
-          id="editor-section-content-reflection"
-          v-show="!isEditorSectionCollapsedForView('reflection')"
+          v-if="shouldMountEditor('review')"
+          v-show="shouldShowEditor('review')"
           class="mt-4"
         >
-          <TipTapEditor
-            v-model="form.reflection"
-            v-model:modelJson="form.contentJson.reflection"
-            :shortcut-config="tiptapShortcutConfig"
-          />
+          <keep-alive>
+            <TipTapEditor
+              v-model="form.reflection"
+              v-model:modelJson="form.contentJson.reflection"
+              :shortcut-config="tiptapShortcutConfig"
+            />
+          </keep-alive>
         </div>
       </section>
       </div>
@@ -2855,6 +2823,84 @@ export const buildPlanPayload = (form: EditorPlanForm) => ({
 export const buildEditorDraftSignature = (form: EditorPlanForm): string =>
   JSON.stringify(buildPlanPayload(form))
 
+/**
+ * Compares two EditorPlanForm objects and returns only the fields that differ.
+ * Uses deep equality for objects (contentJson) and strict equality for primitives.
+ * Only includes fields that are actually different (skip unchanged fields).
+ */
+export const diffFormFields = (
+  current: EditorPlanForm,
+  previous: EditorPlanForm
+): Partial<EditorPlanForm> => {
+  const delta: Partial<EditorPlanForm> = {}
+
+  // Iterate over all comparable fields (excludes contentJson from comparison)
+  const comparableFields: EditorDraftComparableField[] = [
+    'title',
+    'courseName',
+    'className',
+    'duration',
+    'methods',
+    'resources',
+    'objectives',
+    'keyPoints',
+    'process',
+    'blackboard',
+    'reflection',
+    'courseOfferingId',
+  ]
+
+  for (const field of comparableFields) {
+    const currentValue = current[field]
+    const previousValue = previous[field]
+
+    // Use deep equality for objects (contentJson is excluded but courseOfferingId could be object-like)
+    if (typeof currentValue === 'object' && currentValue !== null) {
+      if (JSON.stringify(currentValue) !== JSON.stringify(previousValue)) {
+        delta[field] = currentValue
+      }
+    } else if (currentValue !== previousValue && currentValue !== null && currentValue !== undefined) {
+      // Type assertion: at this point currentValue is a non-null primitive (string | number)
+      // which matches Partial<EditorPlanForm>'s field types for the comparable fields
+      ;(delta as Record<string, unknown>)[field] = currentValue
+    }
+  }
+
+  // Handle contentJson separately - always include if different (deep compare)
+  if (JSON.stringify(current.contentJson) !== JSON.stringify(previous.contentJson)) {
+    delta.contentJson = current.contentJson
+  }
+
+  return delta
+}
+
+/**
+ * Reconstructs a full EditorPlanForm from a base form and an optional delta.
+ * Delta fields override base form fields. Used for restoring incremental drafts.
+ */
+export const applyFormDelta = (
+  base: EditorPlanForm,
+  delta: Partial<EditorPlanForm> | undefined
+): EditorPlanForm => {
+  if (!delta || Object.keys(delta).length === 0) {
+    return base
+  }
+
+  // For contentJson, deep merge is needed (replace entirely for now)
+  if (delta.contentJson !== undefined) {
+    return {
+      ...base,
+      ...delta,
+      contentJson: delta.contentJson,
+    }
+  }
+
+  return {
+    ...base,
+    ...delta,
+  }
+}
+
 export const hasEditorDraftChanges = (
   current: EditorPlanForm,
   savedSignature?: string | null
@@ -2880,6 +2926,7 @@ export type EditorLocalDraft = {
   version: number
   savedAt: string
   form: EditorPlanForm
+  delta?: Partial<EditorPlanForm>  // NEW: incremental changes only (for optimization)
   snapshot: EditorLocalDraftSnapshot
   pinned: boolean
 }
@@ -3056,7 +3103,10 @@ const parseEditorLocalDraftSnapshot = (
   }
 }
 
-const parseEditorLocalDraftItem = (value: unknown): EditorLocalDraft | null => {
+const parseEditorLocalDraftItem = (
+  value: unknown,
+  baseForm?: EditorPlanForm
+): EditorLocalDraft | null => {
   if (!isObjectRecord(value)) {
     return null
   }
@@ -3065,16 +3115,30 @@ const parseEditorLocalDraftItem = (value: unknown): EditorLocalDraft | null => {
     return null
   }
 
-  if (!isEditorPlanFormLike(value.form)) {
+  // Determine the form: either directly from value.form, or reconstruct from baseForm + delta
+  let form: EditorPlanForm | null = null
+  let delta: Partial<EditorPlanForm> | undefined
+
+  if (isEditorPlanFormLike(value.form)) {
+    // Legacy format: complete form stored directly
+    form = value.form
+    delta = value.delta as Partial<EditorPlanForm> | undefined
+  } else if (value.delta && baseForm) {
+    // Incremental format: reconstruct from baseForm + delta
+    form = applyFormDelta(baseForm, value.delta)
+    delta = value.delta
+  } else {
+    // Cannot determine form
     return null
   }
 
-  const snapshot = parseEditorLocalDraftSnapshot(value.snapshot, value.form)
+  const snapshot = parseEditorLocalDraftSnapshot(value.snapshot, form)
 
   return {
     version: typeof value.version === 'number' ? value.version : LOCAL_EDITOR_DRAFT_VERSION,
     savedAt: value.savedAt,
-    form: value.form,
+    form,
+    delta,
     snapshot,
     pinned: value.pinned === true,
   }
@@ -3218,14 +3282,39 @@ export const parseEditorLocalDraftHistory = (raw: string | null | undefined): Ed
 export const pushEditorLocalDraftHistory = (
   history: EditorLocalDraft[],
   form: EditorPlanForm,
-  savedAt = new Date().toISOString(),
-  limit = LOCAL_EDITOR_DRAFT_HISTORY_LIMIT
+  arg3?: Partial<EditorPlanForm> | string,
+  arg4?: string | number,
+  arg5?: number
 ): EditorLocalDraft[] => {
+  // Backward-compatible parameter parsing:
+  // Old API: (history, form, savedAt?, limit?)
+  // New API: (history, form, delta?, savedAt?, limit?)
+  let delta: Partial<EditorPlanForm> | undefined
+  let savedAt: string
+  let limit: number
+
+  if (typeof arg3 === 'string') {
+    // Old API: 3rd param is savedAt string
+    savedAt = arg3
+    limit = typeof arg4 === 'number' ? arg4 : LOCAL_EDITOR_DRAFT_HISTORY_LIMIT
+  } else {
+    // New API: 3rd param is delta object
+    delta = arg3
+    if (typeof arg4 === 'string') {
+      savedAt = arg4
+      limit = arg5 ?? LOCAL_EDITOR_DRAFT_HISTORY_LIMIT
+    } else {
+      savedAt = new Date().toISOString()
+      limit = arg4 ?? LOCAL_EDITOR_DRAFT_HISTORY_LIMIT
+    }
+  }
+
   const snapshot = buildEditorLocalDraftSnapshot(form)
   const nextDraft: EditorLocalDraft = {
     version: LOCAL_EDITOR_DRAFT_VERSION,
     savedAt,
     form,
+    delta: delta && Object.keys(delta).length > 0 ? delta : undefined,
     snapshot,
     pinned: false,
   }
@@ -5351,6 +5440,8 @@ import { usePlanTemplateStore } from '../stores/planTemplate'
 import BaseInput from '../components/ui/BaseInput.vue'
 import EditorLayoutTabs from '../components/editor/EditorLayoutTabs.vue'
 import TemplateEditTabs from '../components/editor/TemplateEditTabs.vue'
+import EditorMoreMenu from '../components/editor/EditorMoreMenu.vue'
+import CourseSemesterClassBar from '../components/editor/CourseSemesterClassBar.vue'
 import { normalizeTemplateTags } from '../stores/planTemplate'
 import {
   type CoursewareAsset,
@@ -5435,7 +5526,7 @@ const route = useRoute()
 const router = useRouter()
 const planStore = usePlanStore()
 const templateStore = usePlanTemplateStore()
-let localDraftPersistTimer: ReturnType<typeof setTimeout> | number | undefined = undefined
+let localDraftPersistTimer: number | undefined = undefined
 
 const resolveSingleQueryValue = (value: unknown): string => {
   if (typeof value === 'string') {
@@ -5565,7 +5656,29 @@ const processTimelineOptions = resolveEditorProcessTimelineOptions()
 const showOutlineDialog = ref(false)
 const activeEditorSection = ref<EditorSectionKey>('basic')
 const activeEditorLayoutTab = ref<EditorLayoutTabKey>('basic')
+const mountedTabs = ref(new Set<EditorLayoutTabKey>())
 let editorSectionSyncRafId: number | null = null
+let editorSectionObserver: IntersectionObserver | null = null
+
+// 监听 tab 切换，记录首次挂载的 tab
+watch(activeEditorLayoutTab, (newTab) => {
+  if (!mountedTabs.value.has(newTab)) {
+    mountedTabs.value.add(newTab)
+  }
+}, { immediate: true })
+
+// 编辑器懒挂载计算属性
+const isTabMounted = (tab: EditorLayoutTabKey): boolean => {
+  return mountedTabs.value.has(tab)
+}
+
+const shouldMountEditor = (tab: EditorLayoutTabKey): boolean => {
+  return isTabMounted(tab) || activeEditorLayoutTab.value === tab
+}
+
+const shouldShowEditor = (tab: EditorLayoutTabKey): boolean => {
+  return activeEditorLayoutTab.value === tab
+}
 
 const cloneShortcutConfig = (
   config: Record<EditorShortcutAction, EditorShortcutConfig>
@@ -6087,6 +6200,34 @@ const scheduleSyncActiveEditorSectionByViewport = () => {
 const handleEditorViewportChange = () => {
   scheduleSyncActiveEditorSectionByViewport()
   syncTimelineDragCapability()
+}
+
+// IntersectionObserver 回调：处理编辑器区块可见性变化
+const handleSectionIntersection = (entries: IntersectionObserverEntry[]) => {
+  const visibleEntries = entries.filter((entry) => entry.isIntersecting)
+  if (visibleEntries.length === 0) {
+    return
+  }
+
+  // 按元素顶部位置排序（top 值越小越靠上）
+  const sorted = visibleEntries.sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top)
+
+  // 找出所有 top <= 180px 的区块（与原有逻辑一致）
+  const passed = sorted.filter((entry) => entry.boundingClientRect.top <= 180)
+
+  let nextSection: EditorSectionKey | null = null
+  if (passed.length > 0) {
+    // 取最后一个满足条件的（最接近 180px 的）
+    nextSection = passed[passed.length - 1].target.id.replace('editor-section-', '') as EditorSectionKey
+  } else {
+    // 没有区块进入 180px 区域时，取最靠上的区块
+    nextSection = sorted[0].target.id.replace('editor-section-', '') as EditorSectionKey
+  }
+
+  if (nextSection && nextSection !== activeEditorSection.value) {
+    activeEditorSection.value = nextSection
+    activeEditorLayoutTab.value = resolveEditorLayoutTabBySection(nextSection)
+  }
 }
 
 const currentLocalDraft = computed<EditorLocalDraft | null>(() => localDraftHistory.value[0] ?? null)
@@ -6793,7 +6934,21 @@ const persistLocalDraft = (force = false) => {
     return
   }
 
-  const nextHistory = pushEditorLocalDraftHistory(localDraftHistory.value, form as EditorPlanForm)
+  // 使用 diffFormFields 进行增量检测
+  const lastDraft = localDraftHistory.value[0] || null
+  const lastSavedForm = lastDraft ? (lastDraft.delta ? applyFormDelta(lastDraft.form, lastDraft.delta) : lastDraft.form) : null
+  const delta = lastSavedForm ? diffFormFields(form as EditorPlanForm, lastSavedForm) : {}
+
+  // 如果没有实际变更，跳过保存
+  if (!force && Object.keys(delta).length === 0) {
+    return
+  }
+
+  const nextHistory = pushEditorLocalDraftHistory(
+    localDraftHistory.value,
+    form as EditorPlanForm,
+    Object.keys(delta).length > 0 ? delta : undefined
+  )
   writeLocalDraftHistory(nextHistory)
   selectedLocalDraftSavedAt.value = orderedLocalDraftHistory.value[0]?.savedAt || ''
   const latest = orderedLocalDraftHistory.value[0] || null
@@ -6820,15 +6975,15 @@ const schedulePersistLocalDraft = () => {
     }
   }
 
-  if (typeof requestIdleCallback !== 'undefined') {
-    localDraftPersistTimer = requestIdleCallback(() => {
-      persistLocalDraft()
-    }, { timeout: 1000 })
-  } else {
-    localDraftPersistTimer = setTimeout(() => {
-      persistLocalDraft()
-    }, 1000)
-  }
+   if (typeof requestIdleCallback !== 'undefined') {
+     localDraftPersistTimer = requestIdleCallback(() => {
+       persistLocalDraft()
+     }, { timeout: 600 })
+   } else {
+     localDraftPersistTimer = setTimeout(() => {
+       persistLocalDraft()
+     }, 600)
+   }
 }
 
 const restoreLocalDraftIfNeeded = (): boolean => {
@@ -7223,7 +7378,7 @@ const loadCourseOfferingData = async (courseOfferingId: string) => {
 }
 
 onMounted(async () => {
-  planStore.resetCurrentPlan()
+  planStore.currentPlan = null
   loadShortcutConfigFromStorage()
   loadEditorViewPreferenceFromStorage()
   contentSource.value = isEditing.value ? 'server' : 'new'
@@ -7241,19 +7396,38 @@ onMounted(async () => {
   resetProcessTimelineDraftHistory()
   syncTimelineDragCapability()
   isDraftPersistenceReady.value = true
-  await loadTemplates()
-  await nextTick()
-  syncActiveEditorSectionByViewport()
-  window.addEventListener('beforeunload', handleBeforeUnload)
-  window.addEventListener('keydown', handleEditorKeyboardShortcuts)
-  window.addEventListener('scroll', handleEditorViewportChange, { passive: true })
-  window.addEventListener('resize', handleEditorViewportChange)
+   await loadTemplates()
+   await nextTick()
+   syncActiveEditorSectionByViewport()
+
+   // 创建 IntersectionObserver 监听编辑器区块可见性
+   editorSectionObserver = new IntersectionObserver(handleSectionIntersection, {
+     root: null,
+     threshold: [0, 0.5, 1],
+   })
+
+   // 观察所有编辑器区块元素
+   Object.values(EDITOR_SECTION_ELEMENT_IDS).forEach((elementId) => {
+     const element = document.getElementById(elementId)
+      if (element && editorSectionObserver) {
+        editorSectionObserver.observe(element)
+     }
+   })
+
+   window.addEventListener('beforeunload', handleBeforeUnload)
+   window.addEventListener('keydown', handleEditorKeyboardShortcuts)
+   window.addEventListener('resize', handleEditorViewportChange)
 })
 
 onBeforeUnmount(() => {
+  // 清理 IntersectionObserver
+  if (editorSectionObserver) {
+    editorSectionObserver.disconnect()
+    editorSectionObserver = null
+  }
+
   window.removeEventListener('beforeunload', handleBeforeUnload)
   window.removeEventListener('keydown', handleEditorKeyboardShortcuts)
-  window.removeEventListener('scroll', handleEditorViewportChange)
   window.removeEventListener('resize', handleEditorViewportChange)
   if (typeof window !== 'undefined' && editorSectionSyncRafId !== null) {
     window.cancelAnimationFrame(editorSectionSyncRafId)
@@ -7871,7 +8045,7 @@ const loadPlan = async () => {
       lessonContext.weekday = lesson.weekday || ''
       lessonContext.period = lesson.period || ''
       lessonContext.lessonDate = lesson.lessonDate ? String(lesson.lessonDate).slice(0, 10) : ''
-      lessonHeaderTeacherName.value = lesson.book?.teacherName || ''
+      lessonHeaderTeacherName.value = ''
       lessonHeaderCourseName.value = lesson.book?.courseOffering?.course?.name || ''
       lessonContext.deliveryPlanId = lesson.deliveryPlanId || null
       lessonContext.deliveryPlanWeekId = lesson.deliveryPlanWeekId || null

@@ -69,6 +69,36 @@ export interface TeachingPlan {
 
 export type PlanBatchAction = 'PUBLISH' | 'ARCHIVE' | 'DELETE'
 
+export interface CourseOfferingStats {
+  id: string
+  semester: { id: string; name: string; status: string }
+  className: string
+  planCount: number
+}
+
+export interface CourseWithStats {
+  courseId: string
+  courseName: string
+  courseCode: string
+  department: string | null
+  totalPlanCount: number
+  legacyPlanCount: number
+  offerings: CourseOfferingStats[]
+  lastEdited: string | null
+  activeSemester: {
+    id: string
+    name: string
+    isActive: boolean
+  } | null
+}
+
+export interface QuickCreatePlanInput {
+  courseOfferingId: string
+  title?: string
+  courseName?: string
+  className?: string
+}
+
 const RICH_TEXT_FIELDS = ['objectives', 'keyPoints', 'process', 'blackboard', 'reflection'] as const
 const KNOWN_EDITOR_NODE_TYPES = new Set([
   'doc',
@@ -159,11 +189,11 @@ const normalizeContentJsonNode = (node: any): any => {
     return createUnknownNodePlaceholder(node)
   }
 
-  if (!Array.isArray(node.content)) {
-    return node
-  }
+   if (!Array.isArray(node.content)) {
+     return node
+   }
 
-  return {
+   return {
     ...node,
     content: node.content.map(normalizeContentJsonNode),
   }
@@ -207,18 +237,20 @@ export interface Pagination {
  * 教案状态管理 Store
  */
 export const usePlanStore = defineStore('plan', () => {
-  // State
-  const plans = ref<TeachingPlan[]>([])
-  const currentPlan = ref<TeachingPlan | null>(null)
-  const pagination = ref<Pagination>({
-    page: 1,
-    limit: 10,
-    total: 0,
-    totalPages: 0,
-  })
-  const isLoading = ref(false)
-  const isSaving = ref(false)
-  const error = ref<string | null>(null)
+   // State
+   const plans = ref<TeachingPlan[]>([])
+   const currentPlan = ref<TeachingPlan | null>(null)
+   const pagination = ref<Pagination>({
+     page: 1,
+     limit: 10,
+     total: 0,
+     totalPages: 0,
+   })
+   const isLoading = ref(false)
+   const isSaving = ref(false)
+   const error = ref<string | null>(null)
+   const coursesWithStats = ref<CourseWithStats[]>([])
+   const coursesLoading = ref(false)
 
   // Getters
   const hasPlans = computed(() => plans.value.length > 0)
@@ -411,52 +443,95 @@ export const usePlanStore = defineStore('plan', () => {
     }
   }
 
-  /**
-   * 批量操作教案
-   */
-  const batchPlanAction = async (action: PlanBatchAction, ids: string[]) => {
-    try {
-      const response = await api.post('/teaching-plans/batch', {
-        action,
-        ids,
-      })
-      return response.data.data
-    } catch (err: any) {
-      error.value = err.response?.data?.message || '批量操作失败'
-      throw error.value
+   /**
+    * 批量操作教案
+    */
+   const batchPlanAction = async (action: PlanBatchAction, ids: string[]) => {
+     try {
+       const response = await api.post('/teaching-plans/batch', {
+         action,
+         ids,
+       })
+       return response.data.data
+     } catch (err: unknown) {
+       const message = err instanceof Error ? err.message : '批量操作失败'
+       error.value = message
+       throw message
+     }
+   }
+
+    /**
+     * 获取课程列表（带统计信息）
+     */
+    const fetchCoursesWithStats = async () => {
+      coursesLoading.value = true
+      error.value = null
+
+      try {
+        const response = await api.get('/teaching-plans/courses-with-stats')
+
+        if (response.data.success) {
+          coursesWithStats.value = response.data.data
+        }
+
+        return response.data.data
+      } catch (err: unknown) {
+        const message = err instanceof Error ? err.message : '获取课程统计失败'
+        error.value = message
+        throw message
+      } finally {
+        coursesLoading.value = false
+      }
     }
-  }
 
-  /**
-   * 重置当前教案
-   */
-  const resetCurrentPlan = () => {
-    currentPlan.value = null
-    error.value = null
-  }
+    /**
+     * 快速创建教案
+     */
+    const quickCreatePlan = async (data: QuickCreatePlanInput) => {
+      isSaving.value = true
+      error.value = null
 
-  return {
-    // State
-    plans,
-    currentPlan,
-    pagination,
-    isLoading,
-    isSaving,
-    error,
-    // Getters
-    hasPlans,
-    isDraft,
-    isPublished,
-    // Actions
-    fetchPlans,
-    fetchPlan,
-    createPlan,
-    updatePlan,
-    deletePlan,
-    publishPlan,
-    archivePlan,
-    duplicatePlan,
-    batchPlanAction,
-    resetCurrentPlan,
-  }
-})
+      try {
+        const response = await api.post('/teaching-plans/quick-create', data)
+
+        if (response.data.success) {
+          currentPlan.value = response.data.data
+          return response.data.data
+        }
+      } catch (err: unknown) {
+        const message = err instanceof Error ? err.message : '快速创建教案失败'
+        error.value = message
+        throw message
+      } finally {
+        isSaving.value = false
+      }
+    }
+
+   return {
+     // State
+     plans,
+     currentPlan,
+     pagination,
+     isLoading,
+     isSaving,
+     error,
+     coursesWithStats,
+     coursesLoading,
+     // Getters
+     hasPlans,
+     isDraft,
+     isPublished,
+     // Actions
+     fetchPlans,
+     fetchPlan,
+     createPlan,
+     updatePlan,
+     deletePlan,
+     publishPlan,
+     archivePlan,
+      duplicatePlan,
+      batchPlanAction,
+      fetchCoursesWithStats,
+      quickCreatePlan,
+   }
+ })

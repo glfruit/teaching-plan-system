@@ -1,7 +1,7 @@
 import { test, expect } from 'bun:test'
 
 test('vitest suite passes', async () => {
-  const proc = Bun.spawn(['bun', 'run', 'test'], {
+  const proc = Bun.spawn(['bun', 'run', 'test', '--reporter', 'dots'], {
     cwd: `${import.meta.dir}/..`,
     stdout: 'pipe',
     stderr: 'pipe',

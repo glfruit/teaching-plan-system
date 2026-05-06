@@ -9,9 +9,19 @@
       leave-from-class="opacity-100 translate-y-0"
       leave-to-class="opacity-0 -translate-y-1"
     >
-      <component :is="Component" :key="route.fullPath" />
+      <AppLayout v-if="!isPublicRoute" :key="route.fullPath">
+        <component :is="Component" />
+      </AppLayout>
+      <component v-else :is="Component" :key="route.fullPath" />
     </Transition>
   </router-view>
 </template>
 
-<script setup lang="ts"></script>
+<script setup lang="ts">
+import { computed } from 'vue'
+import { useRoute } from 'vue-router'
+import AppLayout from './components/layout/AppLayout.vue'
+
+const route = useRoute()
+const isPublicRoute = computed(() => route.meta.public === true)
+</script>

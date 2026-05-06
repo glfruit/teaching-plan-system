@@ -215,7 +215,235 @@ const syncLegacyPlanToAcademicMirror = async (tx: Prisma.TransactionClient, lega
 export const teachingPlanRoutes = new Elysia({ prefix: '/teaching-plans' })
   .use(authMiddleware)
   .use(requireAuth)
-  
+
+  /**
+   * 获取教师的课程列表（含教案统计）
+   * 用于简化首页：教师先看到课程，再看到教案
+   */
+  .get(
+    '/courses-with-stats',
+    async ({ user }) => {
+      const teacherId = user!.userId;
+
+      // 1. 获取该教师的所有开课记录（含课程、学期、教案数量）
+      const offerings = await prisma.courseOffering.findMany({
+        where: { teacherId },
+        include: {
+          course: {
+            select: {
+              id: true,
+              code: true,
+              name: true,
+              department: true,
+              credits: true,
+              hours: true,
+            },
+          },
+          semester: {
+            select: {
+              id: true,
+              name: true,
+              startDate: true,
+              endDate: true,
+              status: true,
+            },
+          },
+          _count: {
+            select: { teachingPlanBooks: true },
+          },
+        },
+        orderBy: { updatedAt: 'desc' },
+      });
+
+      // 2. 按课程分组聚合
+      const courseMap = new Map<
+        string,
+        {
+          course: { id: string; code: string; name: string; department: string | null; credits: number | null; hours: number | null };
+          offerings: Array<{
+            id: string;
+            semester: { id: string; name: string; startDate: Date; endDate: Date; status: string };
+            className: string;
+            weeklyHours: number | null;
+            totalWeeks: number | null;
+            status: string;
+            planCount: number;
+          }>;
+          totalPlanCount: number;
+        }
+      >();
+
+      for (const offering of offerings) {
+        const courseId = offering.courseId;
+        let entry = courseMap.get(courseId);
+        if (!entry) {
+          entry = {
+            course: offering.course,
+            offerings: [],
+            totalPlanCount: 0,
+          };
+          courseMap.set(courseId, entry);
+        }
+        const planCount = offering._count.teachingPlanBooks;
+        entry.offerings.push({
+          id: offering.id,
+          semester: offering.semester,
+          className: offering.className,
+          weeklyHours: offering.weeklyHours,
+          totalWeeks: offering.totalWeeks,
+          status: offering.status,
+          planCount,
+        });
+        entry.totalPlanCount += planCount;
+      }
+
+      // 3. 同时统计没有关联 CourseOffering 的遗留教案
+      const legacyPlans = await prisma.teachingPlan.findMany({
+        where: {
+          teacherId,
+          courseOfferingId: null,
+        },
+        select: {
+          courseName: true,
+        },
+      });
+
+      const legacyGrouped = new Map<string, number>();
+      for (const plan of legacyPlans) {
+        legacyGrouped.set(plan.courseName, (legacyGrouped.get(plan.courseName) || 0) + 1);
+      }
+
+      // 4. 获取当前活跃学期（用于 quick-create 默认值）
+      const activeSemester = await prisma.semester.findFirst({
+        where: { status: 'ACTIVE' },
+        orderBy: { startDate: 'desc' },
+        select: {
+          id: true,
+          name: true,
+          startDate: true,
+          endDate: true,
+          status: true,
+        },
+      });
+
+      return {
+        success: true,
+        data: {
+          courses: Array.from(courseMap.values()),
+          legacyPlans: Array.from(legacyGrouped.entries()).map(([name, count]) => ({
+            courseName: name,
+            planCount: count,
+          })),
+          activeSemester,
+        },
+      };
+    }
+  )
+
+  /**
+   * 快速创建教案
+   * 自动 upsert CourseOffering，前端无需感知该概念
+   */
+  .post(
+    '/quick-create',
+    async ({ body, user, set }) => {
+      const teacherId = user!.userId;
+      const { courseId, semesterId, className, title, duration } = body;
+
+      const result = await prisma.$transaction(async (tx) => {
+        // 1. 查找课程信息
+        const course = await tx.course.findUnique({
+          where: { id: courseId },
+          select: { id: true, name: true },
+        });
+        if (!course) {
+          set.status = 404;
+          throw new Error('Course not found');
+        }
+
+        // 2. 验证学期存在
+        const semester = await tx.semester.findUnique({
+          where: { id: semesterId },
+          select: { id: true },
+        });
+        if (!semester) {
+          set.status = 404;
+          throw new Error('Semester not found');
+        }
+
+        // 3. Upsert CourseOffering（利用 @@unique([courseId, semesterId, className, teacherId])）
+        const offering = await tx.courseOffering.upsert({
+          where: {
+            courseId_semesterId_className_teacherId: {
+              courseId,
+              semesterId,
+              className: className.trim(),
+              teacherId,
+            },
+          },
+          create: {
+            courseId,
+            semesterId,
+            className: className.trim(),
+            teacherId,
+            status: 'PLANNING',
+          },
+          update: {
+            updatedAt: new Date(),
+          },
+        });
+
+        // 4. 创建教案
+        const plan = await tx.teachingPlan.create({
+          data: {
+            title: title.trim(),
+            courseName: course.name,
+            className: className.trim(),
+            duration: duration ?? 45,
+            objectives: '',
+            keyPoints: '',
+            process: '',
+            htmlContent: '<p></p>',
+            status: 'DRAFT',
+            teacherId,
+            courseOfferingId: offering.id,
+          },
+        });
+
+        // 5. 同步到学术镜像表（与普通创建路由一致）
+        await syncLegacyPlanToAcademicMirror(tx, plan.id);
+
+        return tx.teachingPlan.findUnique({
+          where: { id: plan.id },
+          include: {
+            teacher: {
+              select: {
+                id: true,
+                username: true,
+                department: true,
+              },
+            },
+          },
+        });
+      });
+
+      return {
+        success: true,
+        message: 'Teaching plan created successfully',
+        data: result,
+      };
+    },
+    {
+      body: t.Object({
+        courseId: t.String(),
+        semesterId: t.String(),
+        className: t.String({ minLength: 1, maxLength: 50 }),
+        title: t.String({ minLength: 1, maxLength: 200 }),
+        duration: t.Optional(t.Number({ minimum: 1, maximum: 300 })),
+      }),
+    }
+  )
+
   /**
    * 获取教案列表
    * 支持分页、搜索、筛选

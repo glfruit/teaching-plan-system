@@ -1,18 +1,10 @@
 <template>
-  <div class="min-h-screen bg-slate-50">
-    <NavBar
-      :username="authStore.user?.username || ''"
-      :is-admin="authStore.isAdmin"
-      @new="router.push('/editor')"
-      @logout="handleLogout"
+  <main class="max-w-[1200px] mx-auto px-4 sm:px-8 lg:px-12 py-10">
+    <PageHeader
+      super-title="Admin"
+      title="教学主数据与用户管理"
+      subtitle="管理学期、课程、开课实例、用户，以及历史迁移队列"
     />
-
-    <main class="max-w-[1200px] mx-auto px-4 sm:px-8 lg:px-12 py-10">
-      <PageHeader
-        super-title="Admin"
-        title="教学主数据与用户管理"
-        subtitle="管理学期、课程、开课实例、用户，以及历史迁移队列"
-      />
 
       <BaseCard v-if="!authStore.isAdmin" class="mt-8" padding="lg">
         <p class="text-sm text-slate-600">当前账号不是管理员，无法访问管理中心。</p>
@@ -331,7 +323,6 @@
 <script setup lang="ts">
 import { computed, onMounted, ref, watch } from 'vue'
 import { useRouter } from 'vue-router'
-import NavBar from '../components/layout/NavBar.vue'
 import PageHeader from '../components/layout/PageHeader.vue'
 import BaseCard from '../components/ui/BaseCard.vue'
 import BaseButton from '../components/ui/BaseButton.vue'
@@ -749,8 +740,4 @@ const formatDate = (value: string) =>
     day: '2-digit',
   })
 
-const handleLogout = () => {
-  authStore.logout()
-  router.push('/login')
-}
 </script>

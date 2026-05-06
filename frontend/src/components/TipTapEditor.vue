@@ -685,7 +685,6 @@ const editor = useEditor({
   content: props.modelJson || props.modelValue,
   onCreate: ({ editor }) => {
     emit('update:modelJson', editor.getJSON())
-    emit('update:modelValue', editor.getHTML())
   },
   editorProps: {
     handlePaste: (_, event) => {
@@ -1149,4 +1148,8 @@ const runEditorOperation = (
 onBeforeUnmount(() => {
   clearOperationFeedback()
 })
+
+// Expose getHtml method for parent components to retrieve HTML on demand
+const getHtml = () => editor.value?.getHTML() ?? ''
+defineExpose({ getHtml })
 </script>
